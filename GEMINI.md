@@ -4,10 +4,17 @@ This file mirrors `AGENTS.md` for Gemini and Antigravity-based agent sessions. A
 
 ## Mandatory Session Startup
 
-1. Read `PROJECT_CONTEXT.md` for the authoritative product specification and technical stack.
-2. Read `PROGRESS.md` for current phase, test status, blockers, and handoff notes.
-3. Read `docs/feature-tracker.md` and `docs/api-contract.md` before building or modifying features.
-4. Check `git status`, `git branch`, and `git fetch origin` to confirm workspace and branch state.
+Before implementing or modifying any code, every agent MUST read:
+
+1. `PROJECT_CONTEXT.md` — authoritative product specification, signature innovations, design direction, and judging criteria.
+2. `PROGRESS.md` — current phase, test status, and blockers.
+3. `docs/feature-tracker.md` — feature IDs, priorities, and statuses.
+4. `docs/architecture.md` — system and workspace architecture.
+5. `docs/api-contract.md` — implemented vs. planned API endpoints.
+6. `docs/decisions.md` — architectural decision records.
+7. `docs/agent-handoff.md` — latest handoff notes, active branches, and next recommended task.
+
+Also check `git status`, `git branch`, and `git fetch origin` to confirm workspace and branch state.
 
 ## Working Rules
 
@@ -17,4 +24,4 @@ This file mirrors `AGENTS.md` for Gemini and Antigravity-based agent sessions. A
 - Validate changes with `pytest`, `vitest`, `tsc`, and `npm run build` as applicable before reporting success.
 - Never commit secrets, `.env` files, or generated dependencies (`node_modules/`, `.venv/`).
 - Never claim unimplemented features are complete or mark folders as `IMPLEMENTED` in `docs/feature-tracker.md`.
-- Update `PROGRESS.md` and `docs/feature-tracker.md` at the end of every completed task.
+- Update `PROGRESS.md`, `docs/agent-handoff.md`, and `docs/feature-tracker.md` at the end of every meaningful task.

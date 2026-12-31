@@ -4,17 +4,19 @@ This file defines mandatory operating rules for every coding agent working in th
 
 ## Mandatory Pre-Work Checklist
 
-Before modifying any file or writing code, every agent MUST:
+Before modifying any file or writing code, every agent MUST read:
 
-1. **Read `PROJECT_CONTEXT.md`** to understand the full product vision, requirements, architecture, and constraints.
-2. **Read `PROGRESS.md`** to check the current development phase, completed work, blockers, and handoff notes.
-3. **Read `docs/feature-tracker.md`** to verify feature IDs, dependencies, and current status.
-4. **Inspect the current Git branch and status**:
-   - Run `git status`, `git branch -a`, and `git fetch origin`.
-   - Never assume which workspace you are in (`BriefReady-Akshaya` vs `BriefReady-Vaishnavi`).
-5. **Inspect existing work before modifying files**:
-   - Preserve other agents' and teammates' uncommitted or committed changes.
-   - Do not overwrite or delete existing work without explicit instruction.
+1. `PROJECT_CONTEXT.md` — authoritative product specification, design direction, and judging criteria.
+2. `PROGRESS.md` — current development phase, completed work, test results, and blockers.
+3. `docs/feature-tracker.md` — all agreed features, IDs, dependencies, and status values.
+4. `docs/architecture.md` — planned system and workspace architecture.
+5. `docs/api-contract.md` — implemented vs. planned API endpoints and schemas.
+6. `docs/decisions.md` — architectural decision records (ADRs).
+7. `docs/agent-handoff.md` — latest handoff state, active branches, and next recommended task.
+
+Before editing, also:
+- Run `git status`, `git branch -a`, and `git fetch origin` to confirm which workspace you are in (`BriefReady-Akshaya` vs `BriefReady-Vaishnavi`).
+- Inspect existing work and preserve other agents' and teammates' uncommitted or committed changes.
 
 ## Architecture & Scope Discipline
 
@@ -48,7 +50,8 @@ Before modifying any file or writing code, every agent MUST:
 
 ## Post-Task Updates
 
-After completing any meaningful task:
-1. Update `PROGRESS.md` with completed items, test results, and handoff notes.
-2. Update `docs/feature-tracker.md` statuses accurately (`NOT_STARTED`, `IN_PROGRESS`, `IMPLEMENTED`, `TESTED`, `BLOCKED`, `FUTURE_SCOPE`).
-3. Record any architectural decisions in `docs/decisions.md` and unresolved issues in `PROGRESS.md`.
+After completing any meaningful implementation or documentation task:
+1. Update `PROGRESS.md` with completed items, test results, and unresolved issues.
+2. Update `docs/agent-handoff.md` with current state, active branches, and next recommended task.
+3. Update `docs/feature-tracker.md` statuses accurately (`NOT_STARTED`, `IN_PROGRESS`, `IMPLEMENTED`, `TESTED`, `BLOCKED`, `FUTURE_SCOPE`).
+4. Record any architectural decisions in `docs/decisions.md`.
