@@ -18,6 +18,7 @@ export class ApiError extends Error {
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const url = `${env.apiBaseUrl}${path}`;
   const response = await fetch(url, {
+    signal: AbortSignal.timeout(10000),
     headers: {
       "Content-Type": "application/json",
       ...init?.headers,
