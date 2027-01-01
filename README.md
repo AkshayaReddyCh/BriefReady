@@ -1,70 +1,34 @@
+<div align="center">
+
 # BriefReady
 
-**AI-powered multilingual project clarification and expectation alignment for freelancers and clients.**
+**Evidence-Grounded Requirement Intelligence & Expectation Alignment Platform**
 
-> *Understand before you build. Agree before you commit.*
+*Understand before you build. Agree before you commit.*
 
-**Live Application:** [https://briefready-inky-six.vercel.app](https://briefready-inky-six.vercel.app)  
-**Backend API Health:** [https://briefready-backend-csdo.onrender.com/health](https://briefready-backend-csdo.onrender.com/health)  
-**Repository:** [https://github.com/AkshayaReddyCh/BriefReady](https://github.com/AkshayaReddyCh/BriefReady)  
-**Integrated Release Branch:** `release/stage-8b`  
-**Team:** **BELIEVERS**
+[![CI](https://github.com/AkshayaReddyCh/BriefReady/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AkshayaReddyCh/BriefReady/actions/workflows/ci.yml)
+[![Live App](https://img.shields.io/badge/Live%20App-briefready--inky--six.vercel.app-5c3a21?style=flat)](https://briefready-inky-six.vercel.app)
+[![Backend](https://img.shields.io/badge/API-FastAPI%20%7C%20Render-009688?style=flat)](https://briefready-backend-csdo.onrender.com/health)
+[![Database](https://img.shields.io/badge/Database-Supabase%20PostgreSQL%20%7C%20RLS-3ECF8E?style=flat)](https://supabase.com)
+[![Frontend](https://img.shields.io/badge/Frontend-React%20%7C%20TypeScript%20%7C%20Vite-61DAFB?style=flat)](https://vite.dev)
 
----
+[**Live Application**](https://briefready-inky-six.vercel.app) · [**API Health**](https://briefready-backend-csdo.onrender.com/health) · [**Architecture**](#system-architecture) · [**API Surface**](#api-surface) · [**Local Setup**](#local-development)
 
-## Problem Statement
-
-Freelance projects rarely fail during coding — they fail during discovery. Clients send brief, informal, or mixed-language messages (for example, *"I need a simple bakery website. Customers can view our menu. No online ordering needed."*), leaving critical details implicit: budget, timeline, content ownership, maintenance, payment intent, and visual style. Freelancers fill in the gaps with assumptions, leading to scope creep, rework, and mismatched expectations.
-
-## Solution
-
-**BriefReady** turns informal client requests into **structured, evidence-grounded, and mutually agreed project briefs** before development begins. Every interpreted requirement links back to exact character-offset quotes from the client's original message, missing decisions become adaptive multilingual questionnaires, proposed flows become interactive walkthroughs, and visual style expectations are aligned separately from functional scope.
+</div>
 
 ---
 
-## Supported User Roles
+## Executive Summary
 
-| Role | Access | Capabilities |
-|---|---|---|
-| **Guest** | No account required (`HttpOnly` 72-hour session cookie + CSRF token) | Analyze requests, view evidence grounding, explore Play My Project, generate & share temporary projects, transfer work into an account upon sign-up |
-| **Freelancer** | Registered account (Email/Password or Google OAuth) | Multi-client dashboard, persistent projects, adaptive questionnaire authoring & translation, secure link publishing, notifications, reanalysis, version comparison, brief export, alignment proposals |
-| **Client** | Unauthenticated via opaque shared token link | Select preferred language, answer adaptive conditional questions, explore token-bound Play My Project, choose website design preferences, review & submit responses, approve proposals independently |
+Software delivery failures rarely originate in implementation — they originate in **ambiguous, unverified discovery**. Informal client requests arrive across fragmented messages and multiple languages, conflating confirmed requirements, implicit assumptions, exclusions, and subjective aesthetic expectations.
 
----
+**BriefReady** is a full-stack requirement engineering and alignment platform that converts informal client requests into **structured, evidence-cited, versioned, and mutually approved project briefs** before development begins.
 
-## Verified Feature Set
-
-- **Evidence-Grounded Requirement Intelligence** — Extracts confirmed facts, explicit exclusions (without excluding parent projects), ambiguities, missing decisions, deliverables, and non-approved suggestions with exact Unicode character-offset citations.
-- **Deterministic Discovery & Transparent Metrics** — Versioned applicability rules paired with live AI extraction and explicit readiness formulas (`clarity`, `completeness`, `questionnaire_coverage`, `scope_confidence`, `project_readiness`).
-- **Adaptive Multilingual Questionnaires (`en`, `te`, `hi`, `mr`, `kn`)** — Grouped by priority, supporting conditional follow-up logic, `Other`, and `Not sure yet`, translated dynamically via `/api/v1/questionnaires/translate` while preserving canonical IDs and original evidence quotes.
-- **Secure No-Login Client Portal** — Unified 4-chapter client link (`1. Your needs → 2. How it works → 3. Look and feel → 4. Review & submit`) backed by hashed opaque tokens, expiration, revocation, and duplicate-submission protection.
-- **Play My Project (Interactive Walkthrough)** — React Flow + Dagre interactive product journey showing confirmed flows, decision blockers, and dashed `What-if` branches, including read-only client access via `POST /api/v1/portal/play`.
-- **Design Alignment Studio** — 7 canonical curated website references (`quiet-form`, `city-pulse`, `neighbourhood`, `maison`, `care-desk`, `studio-index`, `workroom`) with desktop/mobile previews, photorealistic editorial hero photography, preference submission, and revision-gated approvals kept strictly separate from functional scope.
-- **Two-Sided Expectation Alignment** — Blind independent submission before reveal, mismatch detection, single-party approval never treated as mutual approval, and automatic approval invalidation on revision.
-- **Reanalysis, Version History & Structured Brief** — Review updated client responses, trigger AI reanalysis, compare versions before/after, and edit or export the structured project brief.
-- **Client & Project Management** — Multi-client dashboard (`Overview | Projects | Notifications | Profile`), persistent notifications, and guest-to-account project transfer.
-
-### Signature Innovations
-
-1. **Multilingual Requirement Intelligence** — Understands regional and mixed-language inputs while keeping exact evidence quotes untouched.
-2. **Play My Project** — Interactive, non-technical visual walkthrough with blocker pauses and `What-if` branch exploration.
-3. **Design Alignment Studio** — Visual reference selection and approval workflow separate from functional scope.
-4. **Two-Sided Expectation Alignment** — Blind interpretation comparison and independent mutual sign-off with revision invalidation.
-
----
-
-## Product Workflow
-
-```mermaid
-flowchart LR
-    A["Client Request\n(Any Language)"] --> B["Understand\nEvidence-Grounded Analysis"]
-    B --> C["Clarify\nAdaptive 5-Language Questions"]
-    C --> D["Client Portal\n(No Login, Opaque Token)"]
-    D --> E["Play My Project &\nDesign Preferences"]
-    E --> F["Reanalysis &\nVersion Comparison"]
-    F --> G["Design & Agreement\nTwo-Sided Approval"]
-    G --> H["Structured Project Brief\n(Editable & Exportable)"]
-```
+It separates four concerns that conventional briefs collapse together:
+1. **What is actually requested** — exact Unicode character-offset evidence grounding with strict separation between confirmed facts, explicit exclusions, ambiguities, missing decisions, and non-approved suggestions.
+2. **What still needs clarification** — versioned, deterministic applicability rules combined with adaptive, conditional questionnaires translated across **English, Telugu, Hindi, Marathi, and Kannada**.
+3. **How the product will behave** — an interactive, graph-backed walkthrough (**Play My Project**) exposing decision blockers and `What-if` branches to both freelancers and unauthenticated clients.
+4. **How the product should look & what both parties signed off on** — a **Design Alignment Studio** and **two-sided expectation alignment engine** with blind independent submission, mismatch detection, and revision-gated mutual approval.
 
 ---
 
@@ -72,22 +36,131 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    U["Browser\n(Guest / Freelancer / Client)"] --> V["Vercel Hosting\nReact 19 + TypeScript + Vite\nSPA Fallback & /api/* Proxy"]
-    V -- "Same-origin /api/*\n(HttpOnly, Secure, SameSite=Lax + CSRF)" --> R["Render Docker Service\nFastAPI + Python 3.12 + uv"]
-    R --> G["Gemini API\n(Structured Extraction & Translation)"]
-    R --> S["Supabase PostgreSQL\n29 RLS-Enabled Tables\n9 Deployed Migrations"]
-    V -- "Supabase Auth PKCE" --> SA["Supabase Auth\nEmail/Password + Google OAuth"]
-    R --> M["SMTP (Implicit TLS :465)\nClient Invitations & Recovery"]
+    subgraph ClientLayer["Client Tier (Browser)"]
+        U["Guest / Freelancer / Client"]
+    end
+
+    subgraph Edge["Vercel Edge & Static Hosting"]
+        SPA["React 19 + TypeScript (Strict) + Vite\nSPA Fallback & Same-Origin Rewrite"]
+        PROXY["/api/* Reverse Proxy\n(Same-Site First-Party Cookies)"]
+    end
+
+    subgraph API["Render Docker Service (Python 3.12 + uv)"]
+        FAST["FastAPI + Pydantic v2 + Uvicorn"]
+        ENG["Requirement Intelligence Engine\n• Structured Extraction\n• Unicode Evidence Verification\n• Versioned Discovery Rules (v1/v2)\n• NetworkX Dependency Resolution\n• Readiness Scoring Formulas"]
+        AUTH["Security & Access Layer\n• Supabase JWKS / JWT Verification\n• HttpOnly 72h Guest Sessions\n• Double-Submit CSRF Guard\n• SHA-256 Opaque Token Hashing"]
+    end
+
+    subgraph Data["Managed Infrastructure"]
+        PG["Supabase PostgreSQL\n29 Tables · 9 Migrations · Full RLS"]
+        SA["Supabase Auth\nEmail/Password · Google OAuth (PKCE)"]
+        LLM["Gemini API\nStructured JSON Extraction & Translation"]
+        SMTP["SMTP over Implicit TLS (:465)\nInvitations & Auth Recovery"]
+    end
+
+    U --> SPA
+    SPA -- "HTTPS Same-Origin /api/*" --> PROXY
+    PROXY --> FAST
+    FAST --> AUTH
+    FAST --> ENG
+    ENG --> LLM
+    FAST --> PG
+    SPA -- "PKCE OAuth / Auth" --> SA
+    FAST --> SMTP
 ```
+
+---
+
+## Core Engineering Capabilities
+
+### 1. Evidence-Grounded Intelligence Pipeline
+- **Hybrid Extraction + Deterministic Rules:** Structured LLM extraction enriches semantic understanding while versioned applicability rules (`backend/app/knowledge_base/domains/discovery.v2.json`) stabilize discovered dimensions across repeated runs.
+- **Exact Evidence Verification (`backend/app/intelligence/verification/evidence.py`):** Every extracted quote is validated against exact Unicode start/end character offsets in the source string; ungrounded claims are rejected or downgraded.
+- **Assumption Firewall:** Exploratory suggestions are isolated from confirmed scope and never promoted to approved requirements automatically.
+- **Requirement-Level Polarity & Negation Scope:** Feature exclusions (e.g., *"no online ordering"*) are scoped strictly to the target requirement without excluding the parent project.
+- **Explainable Readiness Scoring:** Every analysis computes explicit, auditable formulas for `clarity`, `completeness`, `questionnaire_coverage`, `scope_confidence`, and `project_readiness`, gating `ready_for_development` on blocking decisions.
+
+### 2. Adaptive Multilingual Questionnaires (`en`, `te`, `hi`, `mr`, `kn`)
+- Grouped by decision priority (`Essential`, `Contextual`, `Optional`) with conditional follow-up branching (`when: { id, value }`).
+- Supports `radio`, `checkbox`, `select`, `text`, `long`, `date`, `number`, plus canonical `Other` and `Not sure yet` selections.
+- Dynamic translation via `POST /api/v1/questionnaires/translate` translates questions, categories, helper descriptions, and option labels while preserving **canonical IDs**, **branching logic**, and **untranslated original evidence quotes**.
+
+### 3. Secure No-Login Client Portal & Token-Bound Playback
+- Unified 4-chapter client workflow accessible via compact opaque-token links:
+  `1. Your needs` → `2. How it works` → `3. Look and feel` → `4. Review & submit`
+- **Security Controls:** Tokens are stored as cryptographic digests (`token_digest`), scoped to a single snapshot, enforced against expiration, revocation, and duplicate submissions (`410 Gone`).
+- **Token-Bound Read-Only Playback (`POST /api/v1/portal/play`):** Serves the interactive React Flow + Dagre journey graph to unauthenticated clients without exposing internal owner metadata or draft state.
+
+### 4. Design Alignment Studio
+- Curated catalogue of **7 canonical website references** (`quiet-form`, `city-pulse`, `neighbourhood`, `maison`, `care-desk`, `studio-index`, `workroom`) backed by `backend/app/knowledge_base/design.v1.json`.
+- Desktop and mobile reference previews with bundled editorial photography, independent client preference submission before functional questionnaire closure, and revision-gated freelancer proposals.
+- Functional agreement and visual agreement remain strictly decoupled.
+
+### 5. Two-Sided Expectation Alignment & Versioning
+- **Blind Independent Capture:** Client and freelancer interpretations remain isolated until both parties submit.
+- **Non-Transitive Approvals:** Single-party acceptance never constitutes mutual agreement.
+- **Revision Invalidation:** Any edit to an agreed scope or visual proposal increments the revision and invalidates prior approvals; superseded links reject mutations with `409 Conflict`.
+- **Auditable Version History:** Saved project versions support structured before-and-after requirement comparisons, notification routing, and editable/exportable briefs (`Copy Brief` / `Print / Save PDF`).
+
+---
+
+## Security & Data Model
+
+- **Database:** Supabase PostgreSQL with **9 versioned migrations** (`supabase/migrations/`) and **29 RLS-enabled public tables** enforcing strict owner and tenant isolation.
+- **Authentication:** Modern Supabase Auth (Email/Password with verification, password recovery, and Google OAuth PKCE). Backend verifies JWTs before executing owner-scoped database queries (`app/core/security.py`).
+- **Guest Isolation:** Ephemeral sessions use `HttpOnly`, `Secure` (production), `SameSite=Lax` cookies with a **72-hour TTL** and double-submit CSRF header validation on state-changing requests.
+- **Same-Origin Production Topology:** Vercel rewrites `/api/:path*` to Render before SPA fallback routing, allowing production clients to call relative `/api/v1/...` paths with zero cross-origin cookie exposure.
+- **Fail-Fast Origin Validation:** `Settings.production_origins` enforces exact `https://` origins (rejecting `localhost`, wildcards, paths, queries, and fragments) whenever `APP_ENV=production`.
+- **Credential Hygiene:** Server-only secrets (`SUPABASE_SECRET_KEY`, `GEMINI_API_KEY`, `SMTP_PASSWORD`) never enter the frontend bundle or Git history.
+
+---
+
+## API Surface
+
+| Domain | Key Endpoints | Auth / Access |
+|---|---|---|
+| **Health & Readiness** | `GET /health`, `GET /api/v1/status`, `GET /api/v1/db/ready` | Public |
+| **Authentication & Guest** | `GET /api/v1/auth/me`, `GET/PATCH /api/v1/profile`, `POST/GET/DELETE /api/v1/auth/guest` | JWT / Guest Cookie + CSRF |
+| **Analysis Engine** | `POST /api/v1/analysis?mode=gemini\|rules` | Public / Guest / JWT |
+| **Clients & Projects** | `GET/POST /api/v1/clients`, `GET/POST/PATCH /api/v1/projects/{id}`, dashboard & notifications | JWT / Owner-scoped Guest |
+| **Questionnaires & Sharing** | `POST /api/v1/questionnaires/translate`, publish/revoke share links | Owner |
+| **Client Portal & Playback** | `POST /api/v1/portal/play`, portal fetch & submission endpoints | Opaque Token |
+| **Design Alignment Studio** | `GET /api/v1/design/references`, offer, preferences, propose, approve | Owner / Opaque Token |
+| **History & Alignment** | Version snapshots, diffs, blind interpretations, proposals, approvals | Owner / Opaque Token |
+
+Interactive OpenAPI documentation is available locally at `http://127.0.0.1:8000/docs`.
+
+---
+
+## Interface Gallery
+
+| Landing Experience | Visual Story (`#about`) |
+|---|---|
+| ![BriefReady Landing Page](docs/stage7b/01-landing.png) | ![BriefReady About Story](docs/about-redesign/about-opening-1440.png) |
+
+| Understand (Evidence-Grounded Bento Studio) | Clarify (Adaptive Multilingual Questionnaire) |
+|---|---|
+| ![Understand Workspace](docs/redesign-v2/after/01-understand-1440.png) | ![Clarify Questionnaire](docs/redesign-v2/after/03-clarify-1440.png) |
+
+| Play My Project (Interactive Journey) | Design Alignment Studio |
+|---|---|
+| ![Play My Project](docs/redesign-v2/portal/02-portal-play-1440.png) | ![Design Alignment Studio](docs/final-polish/design-gallery-real-photos.png) |
+
+| Structured Project Brief | Mobile Viewport (`390px`) |
+|---|---|
+| ![Structured Project Brief](docs/redesign-v2/after/05-brief-1440.png) | ![Mobile Understand View](docs/redesign-v2/after/06-understand-390.png) |
 
 ---
 
 ## Technology Stack
 
-- **Frontend:** React, TypeScript (strict), Vite, Tailwind CSS, Motion, React Flow (`@xyflow/react`), Dagre (`@dagrejs/dagre`), Supabase JS, Lucide React, Vitest, Playwright
-- **Backend:** Python 3.12, `uv`, FastAPI, Uvicorn, Pydantic v2, Pydantic Settings, HTTPX, NetworkX, Google Gen AI SDK (`google-genai`), Supabase Python SDK, PyJWT (`crypto`), pytest
-- **Database & Auth:** Supabase PostgreSQL (9 migrations, 29 RLS-enabled public tables), Supabase Auth (Email/Password + Google OAuth), SMTP (`SMTP_SSL`)
-- **Hosting:** Vercel (Frontend + same-origin `/api/*` rewrite), Render (Backend Docker web service)
+| Layer | Technologies |
+|---|---|
+| **Frontend** | React, TypeScript (strict), Vite 6, Tailwind CSS 4, Motion, React Flow (`@xyflow/react`), Dagre (`@dagrejs/dagre`), Supabase JS, Lucide React |
+| **Backend** | Python 3.12, `uv`, FastAPI, Uvicorn, Pydantic v2, Pydantic Settings, HTTPX, NetworkX, Google Gen AI SDK (`google-genai`), Supabase Python SDK, PyJWT (`crypto`) |
+| **Database & Auth** | Supabase PostgreSQL (29 RLS-enabled tables, 9 migrations), Supabase Auth (PKCE), SMTP over implicit TLS (`:465`) |
+| **Testing & CI** | pytest, Vitest, Testing Library, Playwright, TypeScript strict check (`tsc --noEmit`), GitHub Actions |
+| **Deployment** | Vercel (Frontend + `/api/*` rewrite), Render (Docker Web Service) |
 
 ---
 
@@ -95,70 +168,56 @@ flowchart TB
 
 ```text
 BriefReady/
-├── frontend/                  # React + TypeScript + Vite app (incl. vercel.json)
+├── frontend/
+│   ├── vercel.json                # Same-origin /api/* proxy + SPA fallback
 │   └── src/
-│       ├── assets/            # Illustrations & photorealistic reference hero images
-│       ├── features/          # About, Analysis, Auth, Client Portal, Dashboard, Design Studio, Projects, Studio
-│       ├── i18n/              # 5-language I18nContext (en, te, hi, mr, kn)
-│       └── services/          # API, auth & workflow clients
-├── backend/                   # FastAPI + Python 3.12 + uv service (incl. Dockerfile)
+│       ├── assets/                # Illustrations & bundled editorial hero imagery
+│       ├── features/              # about, analysis, authentication, client-portal,
+│       │                          # dashboard, design-studio, projects, questionnaire, studio
+│       ├── i18n/                  # Persistent 5-language I18nContext
+│       ├── services/              # API, auth & workflow clients
+│       └── utils/env.ts           # Production same-origin API resolution
+├── backend/
+│   ├── Dockerfile                 # python:3.12-slim + uv frozen production image
+│   ├── pyproject.toml / uv.lock   # Locked Python dependencies
 │   ├── app/
-│   │   ├── api/v1/            # auth, projects, sharing, alignment, design, history, google, analysis
-│   │   ├── core/              # config, security, limits, exceptions, logging
-│   │   ├── database/          # Supabase gateway & repositories
-│   │   ├── intelligence/      # extraction, verification, discovery, resolution, workflow, i18n
-│   │   ├── knowledge_base/    # versioned discovery rules & design.v1.json catalogue
-│   │   └── services/          # analysis, clarifications, design, journey, portal
-│   └── tests/                 # pytest suite (137 passed, 6 gated skips)
-├── supabase/migrations/       # 9 versioned, deployed PostgreSQL migrations
-├── docs/                      # Architecture, API contracts, verification reports & screenshots
-├── .github/workflows/ci.yml   # GitHub Actions (backend-checks & frontend-checks)
-└── render.yaml                # Render Docker blueprint (free tier)
+│   │   ├── api/v1/                # auth, projects, sharing, design, alignment, history, google, router
+│   │   ├── core/                  # config, security, limits, exceptions, logging
+│   │   ├── database/              # SupabaseGateway & repositories
+│   │   ├── intelligence/          # extraction, verification, discovery, resolution, workflow, i18n
+│   │   ├── knowledge_base/        # discovery.v1/v2.json & design.v1.json
+│   │   ├── schemas/               # Pydantic v2 contracts
+│   │   └── services/              # analysis, clarifications, design, journey, portal
+│   └── tests/                     # Unit, contract, security & workflow test suites
+├── supabase/migrations/           # 9 deployed PostgreSQL migrations
+├── docs/                          # Contracts, architecture notes, verification reports & screenshots
+├── .github/workflows/ci.yml       # Automated backend & frontend CI pipeline
+└── render.yaml                    # Render Docker service blueprint
 ```
 
 ---
 
-## Application Screenshots
-
-| Landing Page | About Story |
-|---|---|
-| ![BriefReady Landing Page](docs/stage7b/01-landing.png) | ![BriefReady About Story](docs/about-redesign/about-opening-1440.png) |
-
-| Understand (Bento Studio) | Clarify (Adaptive Questionnaire) |
-|---|---|
-| ![Understand Workspace](docs/redesign-v2/after/01-understand-1440.png) | ![Clarify Questionnaire](docs/redesign-v2/after/03-clarify-1440.png) |
-
-| Play My Project (Client Portal) | Design Alignment Studio |
-|---|---|
-| ![Play My Project](docs/redesign-v2/portal/02-portal-play-1440.png) | ![Design Alignment Studio](docs/final-polish/design-gallery-real-photos.png) |
-
-| Structured Brief | Mobile Responsive (390px) |
-|---|---|
-| ![Structured Project Brief](docs/redesign-v2/after/05-brief-1440.png) | ![Mobile Understand View](docs/redesign-v2/after/06-understand-390.png) |
-
----
-
-## Local Setup
+## Local Development
 
 ### Prerequisites
-- Node.js 22+ & npm
-- Python 3.12 & `uv`
-- Supabase project, Gemini API key, and SMTP credentials (never commit `.env` files)
+- **Node.js** 22+ & `npm`
+- **Python** 3.12 & [`uv`](https://docs.astral.sh/uv/)
+- Existing Supabase project, Gemini API key, and SMTP credentials
 
-### 1. Environment Files
+### 1. Configure Environment Files
 ```powershell
 Copy-Item backend/.env.example backend/.env
 Copy-Item frontend/.env.example frontend/.env
 ```
 
-### 2. Backend (`http://127.0.0.1:8000`)
+### 2. Run Backend (`http://127.0.0.1:8000`)
 ```powershell
 cd backend
 uv sync --python 3.12
 uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-### 3. Frontend (`http://localhost:5173`)
+### 3. Run Frontend (`http://localhost:5173`)
 ```powershell
 cd frontend
 npm install
@@ -167,73 +226,78 @@ npm run dev
 
 ---
 
-## Environment Variables (Names Only — Never Commit Secrets)
+## Environment Variable Reference
 
-### Backend (`backend/.env` / Render Dashboard)
-| Variable | Purpose |
-|---|---|
-| `APP_ENV` | `development` locally, `production` when deployed (enforces HTTPS origins & `Secure` cookies) |
-| `APP_ORIGIN` | Public frontend origin used in generated client links |
-| `ALLOWED_ORIGINS` | Comma-separated exact allowed CORS origins |
-| `SUPABASE_URL` | Supabase project URL |
-| `SUPABASE_PUBLISHABLE_KEY` | Supabase public/publishable key |
-| `SUPABASE_SECRET_KEY` | Server-only Supabase secret key |
-| `GEMINI_API_KEY` | Server-only AI extraction/translation API key |
-| `GEMINI_MODEL` | Model identifier (default `gemini-3.5-flash-lite`) |
-| `GUEST_TTL_HOURS` | Guest session lifetime (configured to `72`) |
-| `SMTP_HOST` / `SMTP_PORT` | Outbound SMTP host and implicit TLS port (`465`) |
-| `SMTP_SENDER` / `SMTP_USERNAME` / `SMTP_PASSWORD` | Server-only sender credentials for invitations |
+> Values are intentionally omitted. Configure production variables in the Render and Vercel dashboards — never commit `.env` files.
 
-### Frontend (`frontend/.env` / Vercel Dashboard)
-| Variable | Purpose |
-|---|---|
-| `VITE_API_BASE_URL` | Leave empty in production to use the same-origin `/api/*` Vercel proxy (`http://localhost:8000` in dev) |
-| `VITE_SUPABASE_URL` | Supabase project URL |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | Public Supabase publishable key (never use `SUPABASE_SECRET_KEY`) |
+### Backend (`backend/.env` / Render)
+| Key | Scope | Description |
+|---|---|---|
+| `APP_ENV` | Public | `development` or `production` (enforces HTTPS origins & `Secure` cookies) |
+| `APP_ORIGIN` | Public | Canonical frontend origin used in generated client share links |
+| `ALLOWED_ORIGINS` | Public | Comma-separated list of exact allowed CORS origins |
+| `SUPABASE_URL` | Public | Supabase project URL |
+| `SUPABASE_PUBLISHABLE_KEY` | Public | Supabase publishable API key |
+| `SUPABASE_SECRET_KEY` | **Server-only** | Privileged service key for backend persistence |
+| `GEMINI_API_KEY` | **Server-only** | API key for structured extraction and translation |
+| `GEMINI_MODEL` | Public | Model identifier (default `gemini-3.5-flash-lite`) |
+| `GUEST_TTL_HOURS` | Public | Ephemeral guest session lifetime (`72`) |
+| `SMTP_HOST` / `SMTP_PORT` | Public | Outbound mail host & implicit TLS port (`465`) |
+| `SMTP_SENDER` / `SMTP_USERNAME` | **Server-only** | Authorized sender address / SMTP account |
+| `SMTP_PASSWORD` | **Server-only** | SMTP app password or transactional API key |
+
+### Frontend (`frontend/.env` / Vercel)
+| Key | Scope | Description |
+|---|---|---|
+| `VITE_API_BASE_URL` | Public | Leave empty in production to use the same-origin `/api/*` proxy (`http://localhost:8000` in dev) |
+| `VITE_SUPABASE_URL` | Public | Supabase project URL |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Public | Supabase browser-safe publishable key (never use `SUPABASE_SECRET_KEY`) |
 
 ---
 
-## Testing & CI
+## Verification & Quality Gates
 
 ```powershell
-# Backend
+# Backend test suite (137 passed, 6 environment/cost-gated skips)
 cd backend
 uv run pytest
 
-# Frontend
+# Frontend strict typecheck, unit tests (22 passed) & production build
 cd frontend
 npm run typecheck
 npm run test
 npm run build
 ```
 
-GitHub Actions (`.github/workflows/ci.yml`) runs both `backend-checks` and `frontend-checks` on `main`, `backend`, `frontend`, `release/**`, and pull requests targeting `main`.
+GitHub Actions (`.github/workflows/ci.yml`) runs both `backend-checks` and `frontend-checks` automatically on `main`, `backend`, `frontend`, `release/**`, and pull requests targeting `main`.
 
 ---
 
-## Deployment
+## Production Deployment
 
-- **Frontend (Vercel):** Root Directory `frontend`, Vite preset, build command `npm run build`, output directory `dist`. `frontend/vercel.json` proxies `/api/*` same-origin to Render before applying SPA fallback routing.
-- **Backend (Render):** Docker runtime (`backend/Dockerfile`), blueprint `render.yaml`, health check `/health`.
-- **Database (Supabase):** 9 migrations in `supabase/migrations/` are already deployed; do **not** replay them against an existing database.
+- **Frontend (Vercel):** Root Directory `frontend`, framework preset `Vite`, build command `npm run build`, output directory `dist`. `frontend/vercel.json` defines the `/api/:path*` rewrite ahead of the SPA fallback so guest cookies remain first-party same-site.
+- **Backend (Render):** Docker runtime (`backend/Dockerfile`) defined by `render.yaml`, binding `${PORT:-8000}` with health check `/health`.
+- **Database (Supabase):** All 9 migrations in `supabase/migrations/` are deployed and RLS-enabled. Do **not** replay existing migrations against an active database.
 
-See [docs/stage-8b-deployment-plan.md](docs/stage-8b-deployment-plan.md) for full deployment and origin configuration details.
+For full operational details, see [docs/stage-8b-deployment-plan.md](docs/stage-8b-deployment-plan.md).
 
 ---
 
-## Known Limitations & Future Scope
+## Current Operational Notes
 
-- **Google OAuth Audience:** Project `briefready-519510` remains in `Testing` mode until promoted to `In Production` in Google Cloud Console (email/password authentication and guest sessions work for all users).
-- **5-Language Static Coverage:** Workspace chrome, Dashboard, and dynamic questionnaires support English, Telugu, Hindi, Marathi, and Kannada; the frozen landing page and About visual story remain primarily English.
-- **Render Free Tier Cold Start:** Backend free-tier instances sleep after inactivity (~30–50s wake-up on the first request).
-- **Gmail SMTP Quota:** Personal Gmail SMTP (~500 emails/day) is used for demo invitations; a verified-domain transactional provider (e.g., Resend, Brevo, Postmark) is recommended for high-volume production.
-- **Implicit Contradictions & Bundle Size:** Subtle phrasing (such as mentioning payment alongside excluded online ordering) is intentionally surfaced for clarification rather than forced into a hard contradiction; main Vite bundle (`826.18 kB` gzipped `252.24 kB`) could be further code-split post-hackathon.
+- **Render Free Tier Cold Start:** The backend container sleeps after inactivity and takes ~30–50 seconds to wake on the first request.
+- **Google OAuth Audience:** External evaluator access depends on promoting the OAuth consent screen (`briefready-519510`) from `Testing` to `In Production` (or adding evaluator emails as test users). Email/password and guest workflows operate without that restriction.
+- **Localization Scope:** Workspace chrome, Dashboard, and dynamic questionnaires support English, Telugu, Hindi, Marathi, and Kannada; the landing page and `#about` visual story remain primarily English.
+- **Outbound Mail Throughput:** Personal Gmail SMTP is subject to daily sending limits (~500 emails/day); swap to a verified-domain transactional provider for sustained high-volume traffic.
+- **Bundle Optimization:** The main Vite chunk (`~826 kB` / `~252 kB` gzipped) can be further code-split with dynamic route imports; `#about` is already lazy-loaded.
 
 ---
 
 ## Team BELIEVERS
 
-- **Akshaya Reddy Cheguri** (`@AkshayaReddyCh`) — Backend, database, AI integration, and system development
-- **Vaishnavi Pottabatthula** (`@VaishnaviPottabathula`) — Frontend, user experience, documentation, and product testing
+| Member | Role & Ownership |
+|---|---|
+| **Akshaya Reddy Cheguri** ([@AkshayaReddyCh](https://github.com/AkshayaReddyCh)) | Backend architecture, database design & RLS, AI requirement intelligence, security, API contracts, and deployment |
+| **Vaishnavi Pottabatthula** ([@VaishnaviPottabathula](https://github.com/VaishnaviPottabathula)) | Frontend engineering, visual design & UX, Design Alignment Studio, multilingual interface, documentation, and product testing |
 
-*Built for **MEETANDHACK**. AI-assisted development tools were used alongside human engineering oversight, contract design, and automated/live verification.*
+*Built by **Team BELIEVERS** for **MEETANDHACK**.*
