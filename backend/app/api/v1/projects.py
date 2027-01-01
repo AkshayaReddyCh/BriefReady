@@ -132,12 +132,12 @@ def owned(
     settings: Config,
     user: Annotated[AuthenticatedUser | None, Depends(get_optional_freelancer)],
 ):
+    if not user and not request.cookies.get(GUEST_COOKIE_NAME):
+        raise HTTPException(401, "Sign in again or restore your guest session.")
     q = db.table("projects").select("*").eq("id", str(pid))
     if user:
         q = q.eq("freelancer_id", user.id)
     else:
-        if not request.cookies.get(GUEST_COOKIE_NAME):
-            raise HTTPException(401, "Sign in again or restore your guest session.")
         q = q.eq("guest_session_id", guest_id(request, db, settings))
     return one(q)
 
