@@ -1,0 +1,818 @@
+{
+  "version": "discovery-2.0",
+  "dimensions": {
+    "purpose": {
+      "title": "Business objective",
+      "question": "What is the primary goal visitors should achieve on this product?",
+      "kind": "radio",
+      "options": [
+        "Learn about the business",
+        "Submit an enquiry or lead",
+        "Book an appointment or service",
+        "Place an online order",
+        "Manage internal operations"
+      ],
+      "why_it_matters": "The primary business objective shapes the entire user journey and feature set.",
+      "consequences": "Building the wrong primary flow leads to rework and missed business outcomes.",
+      "group": "Project Scope & Goals",
+      "category": "essential_unresolved",
+      "blocking": true
+    },
+    "audience": {
+      "title": "Target users and audience",
+      "question": "Who are the primary users of the first release?",
+      "kind": "checkbox",
+      "options": [
+        "New customers",
+        "Returning customers",
+        "Business / B2B clients",
+        "Internal staff / admins"
+      ],
+      "why_it_matters": "Target users determine navigation, onboarding, tone, and access control.",
+      "consequences": "Unclear audience assumptions cause usability gaps and misaligned workflows.",
+      "group": "Project Scope & Goals",
+      "category": "contextually_relevant",
+      "blocking": false
+    },
+    "features": {
+      "title": "Core functional workflow",
+      "question": "Which core user workflows must work end to end in the first release?",
+      "kind": "long",
+      "options": [],
+      "why_it_matters": "Core workflows define the functional boundary and engineering effort.",
+      "consequences": "Undefined workflows lead to missing screens, incomplete logic, and scope disputes.",
+      "group": "Features & Workflows",
+      "category": "essential_unresolved",
+      "blocking": true
+    },
+    "pages": {
+      "title": "Pages and navigation",
+      "question": "Which pages or sections must be included at launch?",
+      "kind": "checkbox",
+      "options": [
+        "Home",
+        "Menu / Offerings",
+        "About",
+        "Gallery / Portfolio",
+        "Contact and location"
+      ],
+      "why_it_matters": "Page count and structure directly drive design, content, and build estimates.",
+      "consequences": "Unbounded page expectations cause scope creep and timeline slippage.",
+      "group": "Project Scope & Goals",
+      "category": "essential_unresolved",
+      "blocking": true
+    },
+    "menu": {
+      "title": "Product catalogue and pricing",
+      "question": "What product or menu details should be displayed to visitors?",
+      "kind": "checkbox",
+      "options": [
+        "Product names and categories",
+        "Prices",
+        "Photos",
+        "Descriptions and ingredients / allergens",
+        "Availability status"
+      ],
+      "why_it_matters": "Catalogue structure determines data modelling, layout, and content preparation.",
+      "consequences": "Missing pricing or allergen rules delay content entry and launch.",
+      "group": "Features & Workflows",
+      "category": "contextually_relevant",
+      "blocking": false
+    },
+    "custom_cakes": {
+      "title": "Custom cake or special enquiries",
+      "question": "Should customers be able to submit custom cake or special-order enquiries?",
+      "kind": "radio",
+      "options": [
+        "Yes, via an enquiry form",
+        "Yes, via phone or WhatsApp link",
+        "No, standard menu display only"
+      ],
+      "why_it_matters": "Custom enquiries are a common revenue driver for bakeries even without online checkout.",
+      "consequences": "Omitting or assuming custom order forms causes missed leads or unexpected form work.",
+      "group": "Features & Workflows",
+      "category": "contextually_relevant",
+      "blocking": false
+    },
+    "ordering": {
+      "title": "Online ordering",
+      "question": "Should customers be able to place orders directly through the website or app?",
+      "kind": "radio",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "why_it_matters": "Online ordering introduces cart, checkout, order management, and operational workflows.",
+      "consequences": "Misunderstanding ordering scope can double or triple project cost and timeline.",
+      "group": "Ordering & Payments",
+      "category": "essential_unresolved",
+      "blocking": true
+    },
+    "payment": {
+      "title": "Payment collection",
+      "question": "How should customers pay?",
+      "kind": "radio",
+      "options": [
+        "Online payment gateway",
+        "Pay on collection / pickup",
+        "Cash or UPI on delivery",
+        "Invoice later"
+      ],
+      "why_it_matters": "Online payments require gateway integration, compliance, and failure handling.",
+      "consequences": "Unresolved payment methods block checkout architecture and merchant onboarding.",
+      "group": "Ordering & Payments",
+      "category": "conditional",
+      "blocking": true
+    },
+    "payment_purpose": {
+      "title": "Non-order payment purpose",
+      "question": "What should customers pay for if there is no online ordering?",
+      "kind": "select",
+      "options": [
+        "Booking deposits",
+        "Existing invoices",
+        "Membership or subscription fees",
+        "Donations or tips"
+      ],
+      "why_it_matters": "Payments without a shopping cart require a dedicated payment flow.",
+      "consequences": "Building the wrong payment flow leads to wasted integration effort.",
+      "group": "Ordering & Payments",
+      "category": "essential_unresolved",
+      "blocking": true
+    },
+    "fulfilment": {
+      "title": "Order fulfilment and delivery",
+      "question": "How will confirmed orders reach customers?",
+      "kind": "checkbox",
+      "options": [
+        "In-store pickup / collection",
+        "Local delivery",
+        "Third-party courier / shipping"
+      ],
+      "why_it_matters": "Fulfilment rules affect address capture, delivery zones, fees, and order states.",
+      "consequences": "Missing fulfilment rules break checkout validation and operational handoff.",
+      "group": "Ordering & Payments",
+      "category": "conditional",
+      "blocking": false
+    },
+    "cancellation": {
+      "title": "Cancellation and rescheduling policy",
+      "question": "Should users be able to cancel or reschedule orders or bookings, and under what rules?",
+      "kind": "radio",
+      "options": [
+        "Allow self-service cancel / reschedule",
+        "Require contacting support / staff",
+        "No cancellations allowed"
+      ],
+      "why_it_matters": "Cancellation and refund rules affect state transitions and user notifications.",
+      "consequences": "Unclear cancellation handling creates operational disputes after launch.",
+      "group": "Ordering & Payments",
+      "category": "conditional",
+      "blocking": false
+    },
+    "scheduling_rules": {
+      "title": "Appointment scheduling rules",
+      "question": "How should appointment slots, doctor/staff availability, and booking buffers work?",
+      "kind": "checkbox",
+      "options": [
+        "Real-time slot availability",
+        "Department or specialist selection",
+        "Rescheduling and cancellation",
+        "Walk-in vs online slot limits"
+      ],
+      "why_it_matters": "Scheduling rules are the core logic of any booking application.",
+      "consequences": "Double-bookings or mismatched clinic workflows will make the app unusable.",
+      "group": "Features & Workflows",
+      "category": "essential_unresolved",
+      "blocking": true
+    },
+    "notifications": {
+      "title": "Notifications and reminders",
+      "question": "Which automated notifications should users and staff receive?",
+      "kind": "checkbox",
+      "options": [
+        "Email confirmations",
+        "SMS / WhatsApp reminders",
+        "In-app push notifications"
+      ],
+      "why_it_matters": "SMS/WhatsApp providers add third-party integration and recurring messaging costs.",
+      "consequences": "Missed reminders reduce attendance and require late integration changes.",
+      "group": "Features & Workflows",
+      "category": "contextually_relevant",
+      "blocking": false
+    },
+    "vendor_management": {
+      "title": "Restaurant / vendor onboarding and portal",
+      "question": "How will restaurants or vendors manage their menus and incoming orders?",
+      "kind": "radio",
+      "options": [
+        "Dedicated vendor dashboard",
+        "Admin-managed on their behalf",
+        "Single-brand / single-kitchen only"
+      ],
+      "why_it_matters": "Multi-vendor marketplaces require separate onboarding, payouts, and menu portals.",
+      "consequences": "Assuming single-vendor when multi-vendor is needed invalidates the architecture.",
+      "group": "Features & Workflows",
+      "category": "essential_unresolved",
+      "blocking": true
+    },
+    "live_tracking": {
+      "title": "Delivery tracking and rider workflow",
+      "question": "What level of delivery tracking and rider management is needed?",
+      "kind": "radio",
+      "options": [
+        "Live GPS map tracking + rider app",
+        "Status updates only (Preparing / Out for delivery)",
+        "Not needed in first release"
+      ],
+      "why_it_matters": "Live GPS tracking and a rider app significantly increase complexity and cost.",
+      "consequences": "Underestimating rider logistics causes severe budget and schedule overruns.",
+      "group": "Features & Workflows",
+      "category": "contextually_relevant",
+      "blocking": false
+    },
+    "locations": {
+      "title": "Business locations and hours",
+      "question": "How many physical locations, opening hours, and contact channels should be shown?",
+      "kind": "radio",
+      "options": [
+        "Single location",
+        "Multiple branches",
+        "Online / remote only"
+      ],
+      "why_it_matters": "Multiple branches require location pickers, separate hours, and map embeds.",
+      "consequences": "Missing branch details delay contact page completion.",
+      "group": "Project Scope & Goals",
+      "category": "contextually_relevant",
+      "blocking": false
+    },
+    "content": {
+      "title": "Images and content availability",
+      "question": "Who will provide the text copy, product photos, and brand assets?",
+      "kind": "radio",
+      "options": [
+        "Client will provide all copy and photos",
+        "Freelancer to write copy / source stock images",
+        "Shared effort"
+      ],
+      "why_it_matters": "Content bottlenecks are the most common reason web projects miss launch dates.",
+      "consequences": "Unclear content ownership stalls design and launch.",
+      "group": "Content & Design",
+      "category": "essential_unresolved",
+      "blocking": false
+    },
+    "cms": {
+      "title": "Content management and updates",
+      "question": "Who will update menu items, prices, or content after launch, and how?",
+      "kind": "radio",
+      "options": [
+        "Client via an easy admin / CMS",
+        "Freelancer on request",
+        "Static content (rarely changes)"
+      ],
+      "why_it_matters": "Self-service editing requires an admin panel or CMS setup.",
+      "consequences": "Building a static site when the client expects self-editing leads to dissatisfaction.",
+      "group": "Content & Design",
+      "category": "contextually_relevant",
+      "blocking": false
+    },
+    "design": {
+      "title": "Branding and design expectations",
+      "question": "What branding assets or visual direction should guide the design?",
+      "kind": "radio",
+      "options": [
+        "Existing logo and brand guidelines",
+        "Reference websites I will share",
+        "Create a fresh design direction"
+      ],
+      "why_it_matters": "Design expectations determine visual exploration and revision cycles.",
+      "consequences": "Missing brand direction increases subjective redesigns.",
+      "group": "Content & Design",
+      "category": "contextually_relevant",
+      "blocking": false
+    },
+    "simplicity": {
+      "title": "Clarify “simple” scope",
+      "question": "What should be “simple” about this project?",
+      "kind": "checkbox",
+      "options": [
+        "Clean, minimal visual layout",
+        "Small set of core launch features",
+        "Easy for visitors or users to navigate",
+        "Easy for staff to update without technical help"
+      ],
+      "why_it_matters": "“Simple” can mean minimal visual design, fewer features, or easy admin editing.",
+      "consequences": "Assuming the wrong kind of simplicity causes scope mismatch or under-estimation.",
+      "group": "Project Scope & Goals",
+      "category": "essential_unresolved",
+      "blocking": false
+    },
+    "ambiguity_affordable": {
+      "title": "Clarify “affordable” budget expectations",
+      "question": "What target budget range or phasing makes this project affordable for you?",
+      "kind": "radio",
+      "options": [
+        "Strict low-budget MVP (essential features only)",
+        "Phased rollout (core first, extras later)",
+        "Template-based build to reduce cost"
+      ],
+      "why_it_matters": "“Affordable” is subjective and depends on your target budget and MVP trade-offs.",
+      "consequences": "Without a budget anchor, proposed architectures may exceed what you want to spend.",
+      "group": "Budget, Timeline & Acceptance",
+      "category": "essential_unresolved",
+      "blocking": true
+    },
+    "ambiguity_modern": {
+      "title": "Clarify “modern” design expectations",
+      "question": "What design style best represents “modern” for your brand?",
+      "kind": "radio",
+      "options": [
+        "Clean minimalist layout with generous whitespace",
+        "Bold, interactive visual showcase",
+        "Match reference websites or apps I will share",
+        "Follow our existing brand guidelines"
+      ],
+      "why_it_matters": "“Modern” varies widely across industries and affects UI design effort.",
+      "consequences": "Subjective visual expectations lead to multiple redesign cycles.",
+      "group": "Content & Design",
+      "category": "contextually_relevant",
+      "blocking": false
+    },
+    "ambiguity_fast": {
+      "title": "Clarify “fast” expectation (speed vs timeline)",
+      "question": "When you say “fast”, are you prioritizing rapid delivery or runtime performance?",
+      "kind": "radio",
+      "options": [
+        "Fast delivery timeline (launch as soon as possible)",
+        "Fast page load / runtime performance",
+        "Both rapid delivery and high performance"
+      ],
+      "why_it_matters": "Delivery speed and technical performance optimization require different trade-offs.",
+      "consequences": "Misinterpreting “fast” can rush quality or miss performance expectations.",
+      "group": "Project Scope & Goals",
+      "category": "essential_unresolved",
+      "blocking": false
+    },
+    "ambiguity_reference": {
+      "title": "Clarify reference product expectations",
+      "question": "Which specific capabilities from the reference product are essential for your first release?",
+      "kind": "checkbox",
+      "options": [
+        "Browsing / search and filtering",
+        "Booking or ordering flow",
+        "User accounts and saved history",
+        "Live tracking or real-time updates",
+        "Admin / vendor management dashboard"
+      ],
+      "why_it_matters": "Comparing to a large platform like Swiggy or Uber implies many complex subsystems.",
+      "consequences": "Assuming full parity with a mature platform leads to massive budget and timeline gaps.",
+      "group": "Features & Workflows",
+      "category": "essential_unresolved",
+      "blocking": true
+    },
+    "ambiguity_quality": {
+      "title": "Clarify subjective quality expectation",
+      "question": "Which measurable standard matters most for this quality expectation?",
+      "kind": "checkbox",
+      "options": [
+        "Polished, consistent brand presentation",
+        "Minimal steps to complete key tasks",
+        "Mobile-friendly and accessible across devices",
+        "Urgent target launch date"
+      ],
+      "why_it_matters": "Terms like “professional”, “user-friendly”, or “ASAP” need concrete acceptance criteria.",
+      "consequences": "Unmeasured quality expectations create subjective sign-off disputes.",
+      "group": "Project Scope & Goals",
+      "category": "contextually_relevant",
+      "blocking": false
+    },
+    "custom_enquiries": {
+      "title": "Custom service or bespoke enquiries",
+      "question": "Should visitors be able to submit custom or bespoke service enquiries?",
+      "kind": "radio",
+      "options": [
+        "Yes, via a structured enquiry form",
+        "Yes, via phone or WhatsApp link",
+        "No, standard listings only"
+      ],
+      "why_it_matters": "Bespoke enquiries capture high-value leads without full e-commerce complexity.",
+      "consequences": "Omitting or assuming custom enquiry forms causes missed leads or late form scope.",
+      "group": "Features & Workflows",
+      "category": "contextually_relevant",
+      "blocking": false
+    },
+    "integrations": {
+      "title": "Third-party and existing tool integrations",
+      "question": "Does this project need to integrate with any existing tools or external services?",
+      "kind": "checkbox",
+      "options": [
+        "WhatsApp / SMS / email notifications",
+        "Google Maps / location services",
+        "Existing CRM, ERP, or spreadsheets",
+        "Payment gateway or accounting",
+        "No external integrations needed"
+      ],
+      "why_it_matters": "External APIs and legacy tools add integration, authentication, and testing effort.",
+      "consequences": "Late integration discoveries frequently break schedules and estimates.",
+      "group": "Operations & Hosting",
+      "category": "contextually_relevant",
+      "blocking": false
+    },
+    "existing_process": {
+      "title": "Existing business process alignment",
+      "question": "How is this workflow handled today, and what must carry over?",
+      "kind": "radio",
+      "options": [
+        "Currently manual (paper, phone, WhatsApp, or spreadsheets)",
+        "Replacing an existing software tool (needs data migration)",
+        "Brand new process"
+      ],
+      "why_it_matters": "Existing workflows and legacy data migration shape onboarding and database design.",
+      "consequences": "Ignoring current staff habits or migration needs causes adoption failure.",
+      "group": "Features & Workflows",
+      "category": "contextually_relevant",
+      "blocking": false
+    },
+    "operating_constraints": {
+      "title": "Business operating constraints",
+      "question": "Are there specific operating hours, service areas, or policy constraints to enforce?",
+      "kind": "checkbox",
+      "options": [
+        "Specific service hours or cutoff times",
+        "Geographic service area limits",
+        "Capacity or daily booking limits",
+        "No special operating constraints"
+      ],
+      "why_it_matters": "Real-world operating rules prevent invalid bookings, orders, or enquiries.",
+      "consequences": "Missing cutoff or capacity rules create operational errors after launch.",
+      "group": "Operations & Hosting",
+      "category": "contextually_relevant",
+      "blocking": false
+    },
+    "deliverable_format": {
+      "title": "Design deliverable formats",
+      "question": "Which final file formats and assets must be delivered?",
+      "kind": "checkbox",
+      "options": [
+        "Print-ready PDF",
+        "Editable source files (Figma / Illustrator / PSD)",
+        "Vector logo files (SVG / EPS)",
+        "Web-optimized PNG / JPG exports"
+      ],
+      "why_it_matters": "Print vs digital deliverables require different color profiles, resolutions, and source files.",
+      "consequences": "Delivering the wrong format blocks printing or future brand edits.",
+      "group": "Features & Workflows",
+      "category": "essential_unresolved",
+      "blocking": true
+    },
+    "revisions": {
+      "title": "Design review and revision rounds",
+      "question": "How many concept options and revision rounds should be included?",
+      "kind": "radio",
+      "options": [
+        "2 concepts + 2 revision rounds",
+        "3 concepts + 3 revision rounds",
+        "Fixed milestone sign-off"
+      ],
+      "why_it_matters": "Revision limits keep creative projects predictable in timeline and cost.",
+      "consequences": "Unbounded revisions cause indefinite delays.",
+      "group": "Budget, Timeline & Acceptance",
+      "category": "contextually_relevant",
+      "blocking": false
+    },
+    "responsiveness": {
+      "title": "Mobile responsiveness",
+      "question": "Should the design be optimized mobile-first for smartphone visitors?",
+      "kind": "radio",
+      "options": [
+        "Yes, mobile-first and desktop responsive",
+        "Desktop-first with basic mobile support"
+      ],
+      "why_it_matters": "Most local business and consumer visitors browse primarily on mobile devices.",
+      "consequences": "Poor mobile layout reduces customer engagement and conversions.",
+      "group": "Content & Design",
+      "category": "optional_recommendation",
+      "blocking": false
+    },
+    "accessibility": {
+      "title": "Accessibility requirements",
+      "question": "Are there specific accessibility standards (e.g., WCAG AA, screen-reader support) required?",
+      "kind": "radio",
+      "options": [
+        "Standard best-effort accessibility",
+        "Strict WCAG 2.1 AA compliance",
+        "Not required"
+      ],
+      "why_it_matters": "Strict accessibility compliance requires dedicated auditing and testing.",
+      "consequences": "Late accessibility requirements require UI component refactoring.",
+      "group": "Content & Design",
+      "category": "optional_recommendation",
+      "blocking": false
+    },
+    "platform": {
+      "title": "Target platforms",
+      "question": "Which platforms must the first release support?",
+      "kind": "checkbox",
+      "options": [
+        "Responsive Web",
+        "Android mobile app",
+        "iOS mobile app",
+        "Desktop"
+      ],
+      "why_it_matters": "Supporting native Android/iOS vs responsive web drastically changes technology and cost.",
+      "consequences": "Ambiguous platform targets make accurate estimation impossible.",
+      "group": "Features & Workflows",
+      "category": "essential_unresolved",
+      "blocking": true
+    },
+    "roles": {
+      "title": "User roles and permissions",
+      "question": "Which user roles need separate accounts and permissions?",
+      "kind": "checkbox",
+      "options": [
+        "Public / guest visitor",
+        "Customer / patient / employee",
+        "Staff / operator",
+        "Administrator"
+      ],
+      "why_it_matters": "Role boundaries govern authentication, authorization, and data isolation.",
+      "consequences": "Missing role definitions create security vulnerabilities and permission bugs.",
+      "group": "Features & Workflows",
+      "category": "essential_unresolved",
+      "blocking": true
+    },
+    "scale": {
+      "title": "Expected user and traffic volume",
+      "question": "Roughly how many users or daily transactions should the system support?",
+      "kind": "number",
+      "options": [],
+      "why_it_matters": "Expected volume informs hosting tier, database indexing, and caching.",
+      "consequences": "Under-sizing infrastructure causes slowdowns or outages under peak load.",
+      "group": "Operations & Hosting",
+      "category": "contextually_relevant",
+      "blocking": false
+    },
+    "security": {
+      "title": "Data protection and security",
+      "question": "What privacy, authentication, and data retention rules apply to user data?",
+      "kind": "long",
+      "options": [],
+      "why_it_matters": "Personal, health, or employee data requires encryption, access control, and compliance.",
+      "consequences": "Inadequate security exposes sensitive records and creates legal liability.",
+      "group": "Operations & Hosting",
+      "category": "essential_unresolved",
+      "blocking": true
+    },
+    "compliance": {
+      "title": "Healthcare / regulatory compliance",
+      "question": "Does the application need to follow healthcare privacy regulations or audit logging?",
+      "kind": "radio",
+      "options": [
+        "Yes, formal compliance and audit logs",
+        "Standard privacy best practices",
+        "Not sure"
+      ],
+      "why_it_matters": "Healthcare data often triggers strict storage, consent, and audit requirements.",
+      "consequences": "Ignoring compliance early can block production deployment.",
+      "group": "Operations & Hosting",
+      "category": "contextually_relevant",
+      "blocking": false
+    },
+    "languages": {
+      "title": "Supported languages",
+      "question": "Which languages must the interface and content support at launch?",
+      "kind": "text",
+      "options": [],
+      "why_it_matters": "Multi-language support affects UI layout, fonts, and content translation effort.",
+      "consequences": "Adding regional languages late requires retrofitting i18n across all screens.",
+      "group": "Content & Design",
+      "category": "contextually_relevant",
+      "blocking": false
+    },
+    "hosting": {
+      "title": "Hosting and domain ownership",
+      "question": "Who will purchase and own the domain name and hosting infrastructure?",
+      "kind": "radio",
+      "options": [
+        "Client owns domain and hosting",
+        "Freelancer sets up under client account",
+        "Freelancer manages hosting"
+      ],
+      "why_it_matters": "Clear ownership prevents lock-in and deployment delays at launch.",
+      "consequences": "Unclear domain/hosting ownership stalls go-live.",
+      "group": "Operations & Hosting",
+      "category": "contextually_relevant",
+      "blocking": false
+    },
+    "maintenance": {
+      "title": "Post-launch maintenance expectations",
+      "question": "Who will handle updates, backups, and support after launch?",
+      "kind": "radio",
+      "options": [
+        "Ongoing maintenance retainer with freelancer",
+        "One-time handover to client",
+        "Ad-hoc paid support"
+      ],
+      "why_it_matters": "Post-launch support expectations affect handover documentation and pricing.",
+      "consequences": "Misaligned support expectations cause friction after delivery.",
+      "group": "Operations & Hosting",
+      "category": "optional_recommendation",
+      "blocking": false
+    },
+    "seo_analytics": {
+      "title": "Search visibility and analytics",
+      "question": "Do you want basic SEO setup and visitor analytics (e.g., Google Analytics) included?",
+      "kind": "radio",
+      "options": [
+        "Yes, basic SEO and analytics",
+        "Not needed for launch"
+      ],
+      "why_it_matters": "Analytics and local SEO help businesses measure traffic and discoverability.",
+      "consequences": "Without analytics, it is harder to measure whether the website meets business goals.",
+      "group": "Operations & Hosting",
+      "category": "optional_recommendation",
+      "blocking": false
+    },
+    "budget": {
+      "title": "Budget and currency",
+      "question": "What target budget range and currency should the proposal stay within?",
+      "kind": "text",
+      "options": [],
+      "why_it_matters": "Budget constrains architecture, custom design vs templates, and MVP scope.",
+      "consequences": "Proposals without budget alignment often exceed client expectations.",
+      "group": "Budget, Timeline & Acceptance",
+      "category": "essential_unresolved",
+      "blocking": false
+    },
+    "deadline": {
+      "title": "Target deadline",
+      "question": "What is your target launch or delivery date?",
+      "kind": "date",
+      "options": [],
+      "why_it_matters": "Delivery dates determine team capacity, phasing, and feasibility.",
+      "consequences": "Unrealistic or missing deadlines risk missed business events.",
+      "group": "Budget, Timeline & Acceptance",
+      "category": "essential_unresolved",
+      "blocking": true
+    },
+    "acceptance": {
+      "title": "Success and acceptance criteria",
+      "question": "What key outcomes must be demonstrated for you to sign off on the project?",
+      "kind": "long",
+      "options": [],
+      "why_it_matters": "Clear acceptance criteria align both parties on what 'done' means.",
+      "consequences": "Subjective sign-off criteria lead to endless revision cycles.",
+      "group": "Budget, Timeline & Acceptance",
+      "category": "essential_unresolved",
+      "blocking": false
+    }
+  },
+  "domain_profiles": {
+    "bakery_website": {
+      "essential": ["purpose", "pages", "ordering", "content", "budget", "deadline", "acceptance"],
+      "contextual": ["audience", "menu", "custom_cakes", "locations", "design", "cms", "hosting"],
+      "optional": ["responsiveness", "accessibility", "maintenance", "seo_analytics"],
+      "irrelevant": ["scale", "roles", "compliance", "vendor_management", "live_tracking", "scheduling_rules", "deliverable_format", "revisions"]
+    },
+    "non_software_design": {
+      "essential": ["purpose", "audience", "design", "content", "deliverable_format", "budget", "deadline", "acceptance"],
+      "contextual": ["revisions", "operating_constraints"],
+      "optional": [],
+      "irrelevant": ["ordering", "payment", "fulfilment", "menu", "custom_cakes", "roles", "scale", "security", "hosting", "cms", "responsiveness", "accessibility", "maintenance", "seo_analytics", "platform", "scheduling_rules", "vendor_management", "live_tracking", "integrations"]
+    },
+    "portfolio_website": {
+      "essential": ["purpose", "pages", "content", "design", "budget", "deadline", "acceptance"],
+      "contextual": ["cms", "hosting"],
+      "optional": ["responsiveness", "accessibility", "seo_analytics", "maintenance"],
+      "irrelevant": ["ordering", "payment", "fulfilment", "menu", "custom_cakes", "roles", "scale", "security", "vendor_management", "live_tracking", "scheduling_rules", "compliance"]
+    },
+    "booking_website": {
+      "essential": ["purpose", "features", "scheduling_rules", "pages", "content", "budget", "deadline", "acceptance"],
+      "contextual": ["notifications", "payment", "locations", "design", "hosting", "cancellation"],
+      "optional": ["responsiveness", "accessibility", "maintenance", "seo_analytics"],
+      "irrelevant": ["menu", "custom_cakes", "vendor_management", "live_tracking"]
+    },
+    "healthcare_booking": {
+      "essential": ["features", "platform", "roles", "scheduling_rules", "security", "budget", "deadline", "acceptance"],
+      "contextual": ["audience", "notifications", "compliance", "cancellation", "languages", "hosting"],
+      "optional": ["accessibility", "scale", "maintenance"],
+      "irrelevant": ["menu", "custom_cakes", "vendor_management", "live_tracking"]
+    },
+    "food_delivery_marketplace": {
+      "essential": ["features", "platform", "roles", "ordering", "payment", "fulfilment", "menu", "budget", "deadline", "acceptance"],
+      "contextual": ["vendor_management", "live_tracking", "cancellation", "scale", "security", "notifications"],
+      "optional": ["languages", "maintenance", "seo_analytics"],
+      "irrelevant": ["custom_cakes", "compliance", "scheduling_rules"]
+    },
+    "hr_enterprise": {
+      "essential": ["features", "roles", "scale", "platform", "security", "budget", "deadline", "acceptance"],
+      "contextual": ["hosting", "maintenance", "notifications"],
+      "optional": ["accessibility", "languages"],
+      "irrelevant": ["ordering", "payment", "fulfilment", "menu", "custom_cakes", "seo_analytics", "vendor_management", "live_tracking"]
+    },
+    "ecommerce_website": {
+      "essential": ["purpose", "ordering", "payment", "fulfilment", "pages", "content", "budget", "deadline", "acceptance"],
+      "contextual": ["menu", "cancellation", "security", "design", "hosting", "cms"],
+      "optional": ["responsiveness", "accessibility", "seo_analytics", "maintenance"],
+      "irrelevant": ["custom_cakes", "compliance", "scheduling_rules"]
+    },
+    "website": {
+      "essential": ["purpose", "pages", "content", "budget", "deadline", "acceptance"],
+      "contextual": ["design", "hosting", "cms"],
+      "optional": ["responsiveness", "accessibility", "maintenance", "seo_analytics"],
+      "irrelevant": ["ordering", "payment", "fulfilment", "menu", "custom_cakes", "vendor_management", "live_tracking", "scheduling_rules", "compliance"]
+    },
+    "application": {
+      "essential": ["features", "audience", "platform", "budget", "deadline", "acceptance"],
+      "contextual": ["roles", "security", "hosting", "maintenance"],
+      "optional": ["scale", "accessibility", "languages"],
+      "irrelevant": ["menu", "custom_cakes"]
+    }
+  },
+  "aliases": {
+    "online_ordering": "ordering",
+    "online_orders": "ordering",
+    "order_online": "ordering",
+    "ecommerce": "ordering",
+    "payments": "payment",
+    "online_payment": "payment",
+    "online_payments": "payment",
+    "payment_gateway": "payment",
+    "delivery": "fulfilment",
+    "shipping": "fulfilment",
+    "pickup": "fulfilment",
+    "order_fulfilment": "fulfilment",
+    "timeline": "deadline",
+    "launch_date": "deadline",
+    "delivery_date": "deadline",
+    "due_date": "deadline",
+    "cost": "budget",
+    "project_budget": "budget",
+    "pricing": "budget",
+    "user_roles": "roles",
+    "permissions": "roles",
+    "access_control": "roles",
+    "authentication": "roles",
+    "auth": "roles",
+    "data_privacy": "security",
+    "data_protection": "security",
+    "privacy": "security",
+    "mobile_responsive": "responsiveness",
+    "responsive_design": "responsiveness",
+    "product_catalogue": "menu",
+    "catalogue": "menu",
+    "catalog": "menu",
+    "offerings": "menu",
+    "bakery_menu": "menu",
+    "custom_orders": "custom_cakes",
+    "cake_enquiries": "custom_cakes",
+    "appointment_scheduling": "scheduling_rules",
+    "booking_rules": "scheduling_rules",
+    "slots": "scheduling_rules",
+    "reminders": "notifications",
+    "alerts": "notifications",
+    "content_updates": "cms",
+    "content_management": "cms",
+    "post_launch_support": "maintenance",
+    "support": "maintenance",
+    "domain": "hosting",
+    "deployment": "hosting",
+    "domain_hosting": "hosting",
+    "acceptance_criteria": "acceptance",
+    "definition_of_done": "acceptance",
+    "success_criteria": "acceptance",
+    "target_users": "audience",
+    "target_audience": "audience",
+    "users": "audience",
+    "target_platform": "platform",
+    "platforms": "platform",
+    "core_features": "features",
+    "core_workflow": "features",
+    "business_objective": "purpose",
+    "objective": "purpose",
+    "goal": "purpose",
+    "store_locations": "locations",
+    "location": "locations",
+    "vague_simplicity": "simplicity",
+    "simple": "simplicity",
+    "analytics": "seo_analytics",
+    "seo": "seo_analytics"
+  },
+  "blocking": [
+    "purpose",
+    "pages",
+    "deadline",
+    "features",
+    "platform",
+    "ordering",
+    "payment",
+    "payment_purpose",
+    "scheduling_rules",
+    "vendor_management",
+    "security",
+    "roles",
+    "deliverable_format",
+    "ambiguity_affordable",
+    "ambiguity_reference"
+  ]
+}

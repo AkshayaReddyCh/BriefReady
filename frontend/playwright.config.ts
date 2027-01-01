@@ -8,6 +8,7 @@ export default defineConfig({
   reporter: "list",
   use: {
     baseURL: "http://localhost:5173",
+    launchOptions: { executablePath: process.env.BR_CHROMIUM },
     trace: "on-first-retry",
   },
   projects: [

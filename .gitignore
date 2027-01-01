@@ -55,6 +55,7 @@ coverage/
 *.sqlite
 *.sqlite3
 *.log
+supabase/.temp/
 
 # OS & IDE
 .DS_Store

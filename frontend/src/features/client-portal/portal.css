@@ -1,0 +1,114 @@
+#workspace.portal,
+dialog[aria-labelledby="question-title"] {
+  overflow-wrap: anywhere;
+}
+#workspace.portal {
+  width: 100%;
+  max-width: min(92vw, 1320px);
+  margin: 0 auto;
+}
+#workspace.portal fieldset,
+dialog .sheet fieldset {
+  min-width: 0;
+  scroll-margin: 6rem 0 2rem;
+}
+.portal legend,
+dialog .sheet legend {
+  max-width: 100%;
+  line-height: 1.6;
+}
+.portal legend small,
+dialog .sheet legend small {
+  display: block;
+  line-height: 1.7;
+}
+.portal fieldset[aria-invalid="true"] {
+  border: 2px solid #a73720;
+  background: #fff2e9;
+}
+.portal [role="alert"] {
+  color: #882511;
+  font-weight: 600;
+}
+.portal :is(input, textarea, select),
+dialog .sheet :is(input, textarea, select) {
+  max-width: 100%;
+}
+dialog[aria-labelledby="question-title"] {
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+@media (max-width: 760px) {
+  .portal .row,
+  dialog .row {
+    flex-wrap: wrap;
+  }
+  .portal label,
+  dialog .sheet label {
+    line-height: 1.6;
+    min-height: 40px;
+  }
+  dialog[aria-labelledby="question-title"] {
+    max-width: 96vw;
+  }
+  dialog[aria-labelledby="question-title"] footer {
+    position: static;
+  }
+  .portal button,
+  dialog button {
+    white-space: normal;
+  }
+}
+
+.portal fieldset[aria-invalid="true"] {
+  border-radius: 12px;
+  padding: 1rem;
+}
+.project .results :is(pre, code) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.project .results :is(input, textarea, select) {
+  max-width: 100%;
+  min-width: 0;
+}
+.project .decisionLine > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 650px) {
+  .project .decisionLine,
+  .project .results .row {
+    flex-wrap: wrap;
+  }
+}
+
+.project .change-list {
+  min-width: 0;
+  max-height: 42vh;
+  overflow: auto;
+  padding: 0 1rem;
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+}
+.project .change-list li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #dec9bd;
+}
+.project .decisionLine:has(.change-list) {
+  flex-wrap: wrap;
+}
+
+dialog .sheet label > input:is([type="radio"], [type="checkbox"]) {
+  margin-inline-end: 0.6rem;
+}
+.portal h2 {
+  line-height: 1.25;
+  margin-block: 1rem;
+}
+.portal :is(legend, small):lang(te),
+.portal :is(legend, small):lang(kn),
+.portal :is(legend, small):lang(mr),
+.portal :is(legend, small):lang(hi) {
+  letter-spacing: normal;
+}
