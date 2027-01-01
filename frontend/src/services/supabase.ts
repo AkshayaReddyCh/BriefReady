@@ -8,7 +8,14 @@ export function getSupabaseClient(): SupabaseClient | null {
     return null;
   }
   if (!client) {
-    client = createClient(env.supabaseUrl, env.supabasePublishableKey);
+    client = createClient(env.supabaseUrl, env.supabasePublishableKey, {
+      auth: {
+        flowType: "pkce",
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: false,
+      },
+    });
   }
   return client;
 }

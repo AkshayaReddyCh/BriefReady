@@ -1,0 +1,61 @@
+.liveJourney,
+.decisionReview,
+.traceRows {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.liveJourney .row,
+.decisionReview .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+.liveJourney button,
+.decisionReview button {
+  white-space: normal;
+  max-width: 100%;
+  height: auto;
+  min-height: 44px;
+}
+.journeyCard,
+.traceRows details,
+.decisionReview {
+  background: #fff8f1;
+  border: 1px solid #e5c6b7;
+  border-radius: 16px;
+  padding: clamp(0.85rem, 3vw, 1.5rem);
+  color: #361d19;
+}
+.journeyCard small,
+.traceRows small {
+  color: #803c26;
+}
+.journeyCard h3 {
+  margin: 0.5rem 0;
+}
+.liveJourney blockquote,
+.decisionReview blockquote,
+.traceRows blockquote {
+  white-space: pre-wrap;
+  border-left: 3px solid #aa553b;
+  margin: 0.85rem 0;
+  padding: 0.45rem 0.9rem;
+  background: white;
+}
+.liveJourney summary,
+.traceRows summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.decisionReview textarea {
+  width: 100%;
+  min-height: 6rem;
+}
+.liveJourney button:focus-visible,
+.decisionReview button:focus-visible {
+  outline: 3px solid #803c26;
+  outline-offset: 3px;
+}

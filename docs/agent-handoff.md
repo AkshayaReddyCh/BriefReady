@@ -1,5 +1,14 @@
 # BriefReady — Agent Handoff Document
 
+## Stage 3B · 2027-01-01
+
+The frontend branch now uses the Stage 3A stateless Gemini endpoint at the root route. The guest session keeps edits in memory. The development demo remains at /preview. VITE_API_BASE_URL defaults to http://127.0.0.1:8000. Credentials belong only on the backend.
+
+TypeScript and production build passed. Vitest passed 11 tests and Chromium passed 27. Five live submissions returned HTTP 200. See docs/stage3b/README.md for actual responses, metrics and screenshots.
+
+Next investigate the ordering contradiction in the backend. The summary recognized the conflict but the findings confirmed ordering with only one quote. The frontend preserves the response. Secure links, approvals and persistent history still need APIs. Playback illustrates requirements only.
+
+
 ## Latest Completed Work
 
 - Stage 3C passed 73 backend tests and five live Gemini requests. See [the report](stage3c/README.md) for source offsets, response fixtures and limitations.
@@ -63,6 +72,20 @@ Replaced the pending 20270101060000 SQL file with 20270101064941 from the connec
 
 Use [API contract](api-contract.md) and [testing guide](backend-testing-guide.md). Keep backend branch in BriefReady-Akshaya. No frontend source changed. Migration 8 is deployed as 20270101083116_project_workflows. Do not reapply. Verify the resulting history version and run staged PostgREST acceptance checks. The new cleanup job removes expired or revoked guest trees. The live password, guest, RLS and submission checks passed and removed their fixtures. 110 tests passed with PostgreSQL WASM and opt-in Gemini. Configure SMTP and Google separately and implement the two public fragment routes. See [completion report](backend-completion-report.md) for all boundaries.
 
+<!-- Merged from frontend branch -->
+- Begin **Phase 2**: Design and apply initial `supabase/migrations/` schema, implement authentication + guest recovery endpoints in `backend/`, and build the landing page + same-page brief editor shell in `frontend/`.
+
+
+## Frontend review · 2026-12-31
+
+On frontend, open http://localhost:5173/preview for the local demo. Overview summarizes scope and decisions. Requirements links evidence, Clarify manages questionnaires, Play My Project walks through possibilities, Brief collects exports and resources, and Activity covers alignment, responses and revisions. Metrics omit resource credit when no resources are required.
+
+Typecheck and production build passed. Vitest passed 11 tests and Playwright passed 19 Chromium tests. Desktop and mobile captures are in docs/review. The root route checks health only. Authentication and sharing are local simulations. Playback uses topic rules. Next review the screens with the owner and confirm the live request and response schemas with the backend team.
+
+## Stage 4C authentication, 2027-01-01
+
+Live Sign In uses the shared Supabase client for email registration, login, recovery, session restoration and local logout. FastAPI handles the Google PKCE exchange and guest cookies. The preview stays separate. Chromium checked guest creation, cancellation and expired email links. Google was disabled in public Auth settings. Real email, Google and cross-account tests remain pending. Analysis is still tab-only and has no persisted project ID for transfer.
+
 ## Stage 5A · 2027-01-01
 
 Active work remains on backend in BriefReady-Akshaya and frontend in BriefReady-Vaishnavi. Run the paired services on ports 8000 and 5173. Chrome verified guest transfer, signed-in sessions, nested project creation, Telugu sharing, response review, AI reanalysis, comparison and account isolation on temporary fixtures. Preserve the deployed migration. Next verify email registration with an authorized deliverable inbox and configure OAuth separately. The Stage 5A report and screenshots are in the parent workspace.
@@ -76,3 +99,5 @@ Akshaya remains on backend. Vaishnavi frontend was read-only. See [Stage 6A](sta
 ## Stage 7A · Design Alignment Studio · 2027-01-01
 
 Backend branch remains in BriefReady-Akshaya. AntiGravity owns frontend changes and full-site assets. Use the [API contract](design-alignment-api-contract.md), [routing and asset handoff](design-alignment-frontend-handoff.md) and [verification report](stage-7a-verification.md). No remote SQL or deployment. Local migration 9 awaits authorization. Do not automatically create a guest for account workflows.
+
+<!-- Merged from frontend branch -->

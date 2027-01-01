@@ -28,6 +28,15 @@ Stage 3C keeps single-pass extraction. Resolve verified statements by canonical 
 
 Use one ordered JSON draft per questionnaire and immutable revision snapshots. Keep canonical option values while translating display labels. Publish and apply through invoker RPCs with ownership checks. Review requests run AI separately from the database transaction. Server-owned previews expire after one day. Retry application by review UUID. Preserve previous versions and retain consent references only for unaffected decisions. Use authenticated polling. Independent client votes require a separate expiring email credential, never the freelancer-issued questionnaire link. Use a single local rate limiter plus shared deployment ingress quotas.
 
+<!-- Merged from frontend branch -->
+## ADR-006 · Live guest analysis
+
+Use the Stage 3A contract from the backend workspace. Validate the source and Gemini mode before showing an analysis. The backend owns metric scores and classification. Keep cancellation and stale result guards in the request form. Share rendering components with the development demo while isolating its local scoring, question generation and storage.
+
+## Stage 4C authentication
+
+The live UI uses localhost on both ports for same-site cookies. Supabase JS owns persistent sessions and email PKCE. FastAPI owns Google PKCE. Each callback is consumed once and account changes remount the workspace to isolate drafts.
+
 ## Stage 5A · 2027-01-01
 
 Keep presentation data separate from canonical questions, source evidence and playback. Use explicit localization for interface text and validate dynamic translations by numeric identifiers, preserved quantities and target script. Retry failed items without deleting foreign characters. Hindi and Marathi share Devanagari, so script validation alone cannot establish linguistic quality. Link language is a display preference and grants no access.
@@ -43,3 +52,5 @@ Use source rules for gap selection and treat model-only interpretations as revie
 ## Stage 7A · Design Alignment Studio · 2027-01-01
 
 Keep full-site metadata versioned in the backend and assets in the frontend. Only reviewed identifiers can be offered. One private visual round per project version reuses frozen questionnaire identity, client sharing, owner resolution, notifications, activity and project versions. Functional alignment requires a canonical finding and registered account. Forcing visual guest consent into those tables would misrepresent identity. The design_action RPC derives actors and serializes changes. Questionnaire holders can express preferences, while only a separate emailed capability can cast a client vote. Feasibility stays private. There is no new blind visual interpretation pair.
+
+<!-- Merged from frontend branch -->

@@ -18,6 +18,7 @@ export class ApiError extends Error {
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const url = `${env.apiBaseUrl}${path}`;
   const response = await fetch(url, {
+    signal: AbortSignal.timeout(10000),
     headers: {
       "Content-Type": "application/json",
       ...init?.headers,
@@ -26,12 +27,30 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   });
 
   if (!response.ok) {
-    throw new ApiError(`Request failed with status ${response.status}`, response.status);
+    throw new ApiError(
+      `Request failed with status ${response.status}`,
+      response.status,
+    );
   }
 
   return (await response.json()) as T;
 }
 
 export const apiClient = {
+  analyse: (
+    source: string,
+    signal: AbortSignal,
+    questionnaireLanguage?: "en" | "te" | "hi" | "mr" | "kn",
+  ) =>
+    request<unknown>("/api/v1/analysis?mode=gemini", {
+      method: "POST",
+      body: JSON.stringify(
+        questionnaireLanguage && questionnaireLanguage !== "en"
+          ? { source, questionnaire_language: questionnaireLanguage }
+          : { source },
+      ),
+      signal,
+      cache: "no-store",
+    }),
   getHealth: () => request<HealthResponse>("/health"),
 };
