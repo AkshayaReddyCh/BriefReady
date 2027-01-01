@@ -12,6 +12,7 @@ def configure_logging(app_env: str = "development") -> logging.Logger:
         force=True,
     )
     # Reduce noise from third-party HTTP/SDK loggers
-    logging.getLogger("httpx").setLevel(logging.WARNING)
+    for name in ("httpx", "httpx2", "postgrest", "supabase", "google_genai", "hpack", "httpcore2"):
+        logging.getLogger(name).setLevel(logging.WARNING)
     logging.getLogger("httpcore").setLevel(logging.WARNING)
     return logging.getLogger("briefready")

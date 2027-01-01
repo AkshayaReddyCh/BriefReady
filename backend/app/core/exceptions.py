@@ -27,9 +27,22 @@ def register_exception_handlers(app: FastAPI) -> None:
                 "error": {
                     "code": "VALIDATION_ERROR",
                     "message": "Request validation failed",
-                    "details": exc.errors(),
+                    "details": [{"loc": e["loc"], "type": e["type"], "msg": e["msg"]} for e in exc.errors()],
                 }
             },
+        )
+
+    import httpx
+    from postgrest.exceptions import APIError
+
+    from app.database.client import DatabaseUnavailableError
+
+    @app.exception_handler(DatabaseUnavailableError)
+    @app.exception_handler(APIError)
+    @app.exception_handler(httpx.HTTPError)
+    async def unavailable(_: Request, __: Exception) -> JSONResponse:
+        return JSONResponse(
+            status_code=503, content={"error": {"code": "HTTP_503", "message": "Service unavailable."}}
         )
 
     @app.exception_handler(Exception)

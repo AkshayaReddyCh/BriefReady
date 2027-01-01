@@ -1,0 +1,260 @@
+{
+  "version": "discovery-1.0",
+  "dimensions": {
+    "purpose": [
+      "Business outcome",
+      "What should a visitor primarily be able to do?",
+      "radio",
+      [
+        "Learn about the business",
+        "Send an enquiry",
+        "Make a reservation",
+        "Place an online order"
+      ],
+      "The main action determines the visitor journey."
+    ],
+    "audience": [
+      "Audience",
+      "Who should the first release serve?",
+      "checkbox",
+      [
+        "New customers",
+        "Returning customers",
+        "Business customers",
+        "Internal staff"
+      ],
+      "Audience determines navigation and access."
+    ],
+    "pages": [
+      "Page scope",
+      "Which pages must be ready for launch?",
+      "checkbox",
+      [
+        "Home",
+        "Offerings or menu",
+        "About",
+        "Gallery",
+        "Contact and location"
+      ],
+      "Page count changes the design and content estimate."
+    ],
+    "content": [
+      "Content ownership",
+      "Who supplies approved copy and images?",
+      "radio",
+      [
+        "Client",
+        "Freelancer",
+        "Shared"
+      ],
+      "Missing materials can delay launch."
+    ],
+    "design": [
+      "Design direction",
+      "Which design reference should guide the first draft?",
+      "radio",
+      [
+        "Existing brand guidelines",
+        "A reference site I will share",
+        "Propose a new direction"
+      ],
+      "Unclear styling increases revision risk."
+    ],
+    "simplicity": [
+      "Meaning of “simple”",
+      "What should be simple about the site?",
+      "checkbox",
+      [
+        "Minimal visual style",
+        "Few pages",
+        "Easy navigation",
+        "Easy content editing"
+      ],
+      "Design simplicity and a small build are different constraints."
+    ],
+    "budget": [
+      "Budget",
+      "What budget range and currency should the estimate respect?",
+      "text",
+      [],
+      "The estimate may exceed the available budget."
+    ],
+    "deadline": [
+      "Launch date",
+      "Which date should the team plan to deliver by?",
+      "date",
+      [],
+      "Scheduling depends on an agreed deadline."
+    ],
+    "hosting": [
+      "Deployment owner",
+      "Who will manage the domain and hosting?",
+      "radio",
+      [
+        "Client",
+        "Freelancer",
+        "Existing IT team"
+      ],
+      "Deployment requires access and ownership."
+    ],
+    "acceptance": [
+      "Acceptance criteria",
+      "What must be demonstrated for you to approve delivery?",
+      "long",
+      [],
+      "The team needs a measurable definition of done."
+    ],
+    "platform": [
+      "Target platform",
+      "Where must the first release run?",
+      "checkbox",
+      [
+        "Web",
+        "Android",
+        "iOS",
+        "Desktop"
+      ],
+      "Target platforms determine implementation and testing."
+    ],
+    "roles": [
+      "Access roles",
+      "Which roles need separate permissions?",
+      "checkbox",
+      [
+        "Public visitor",
+        "Member",
+        "Staff",
+        "Administrator"
+      ],
+      "Access boundaries affect security and testing."
+    ],
+    "scale": [
+      "Usage volume",
+      "How many simultaneous users should the system support at peak?",
+      "number",
+      [],
+      "Peak load affects capacity planning."
+    ],
+    "ordering": [
+      "Online ordering",
+      "Should visitors place orders on the site?",
+      "radio",
+      [
+        "Yes",
+        "No"
+      ],
+      "Transactions change the scope and cost."
+    ],
+    "fulfilment": [
+      "Order fulfilment",
+      "How should confirmed orders reach customers?",
+      "checkbox",
+      [
+        "Collection",
+        "Local delivery",
+        "Shipping"
+      ],
+      "Order fulfilment affects costs and operations."
+    ],
+    "payment": [
+      "Payments",
+      "How should customers pay for orders?",
+      "radio",
+      [
+        "Online",
+        "On collection",
+        "On delivery",
+        "Invoice later"
+      ],
+      "The payment method affects integrations."
+    ],
+    "payment_purpose": [
+      "Payment purpose",
+      "What should customers pay for without placing an online order?",
+      "select",
+      [
+        "Existing invoices",
+        "Deposits",
+        "Membership fees",
+        "Donations"
+      ],
+      "The payment purpose determines the correct flow."
+    ],
+    "menu": [
+      "Bakery offerings",
+      "What should visitors see about baked goods?",
+      "checkbox",
+      [
+        "Product names",
+        "Prices",
+        "Photos",
+        "Allergen information",
+        "Availability"
+      ],
+      "The catalogue structure affects content preparation."
+    ],
+    "maintenance": [
+      "Maintenance",
+      "Who handles updates after handover?",
+      "radio",
+      [
+        "Client",
+        "Freelancer",
+        "Separate support team"
+      ],
+      "Maintenance affects ongoing costs."
+    ],
+    "languages": [
+      "Languages",
+      "Which languages must be available at launch?",
+      "text",
+      [],
+      "Translation changes content and layout work."
+    ],
+    "security": [
+      "Data protection",
+      "What access, retention and deletion rules apply to customer data?",
+      "long",
+      [],
+      "Sensitive data needs defined handling."
+    ],
+    "features": [
+      "Core workflow",
+      "Which user action must work end to end in the first release?",
+      "long",
+      [],
+      "The core workflow sets the delivery boundary."
+    ]
+  },
+  "groups": {
+    "website": [
+      "purpose",
+      "pages",
+      "content",
+      "design",
+      "budget",
+      "deadline",
+      "hosting",
+      "acceptance"
+    ],
+    "application": [
+      "features",
+      "audience",
+      "platform",
+      "budget",
+      "deadline",
+      "acceptance"
+    ]
+  },
+  "blocking": [
+    "purpose",
+    "pages",
+    "deadline",
+    "features",
+    "platform",
+    "ordering",
+    "payment_purpose",
+    "security",
+    "roles"
+  ]
+}

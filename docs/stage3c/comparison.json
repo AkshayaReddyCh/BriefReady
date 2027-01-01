@@ -1,0 +1,83 @@
+{
+    "before":  {
+                   "source":  "I want online ordering but customers must not be able to order through the website.",
+                   "interpretation":  "The client wants online ordering capabilities while simultaneously stating that customers must not be able to order through the website.",
+                   "ordering":  {
+                                    "status":  "Confirmed",
+                                    "classification":  "Confirmed",
+                                    "blocking":  false,
+                                    "evidence":  [
+                                                     {
+                                                         "start_offset":  0,
+                                                         "end_offset":  22,
+                                                         "quote":  "I want online ordering"
+                                                     }
+                                                 ]
+                                },
+                   "questions":  [
+
+                                 ],
+                   "deliverables":  [
+                                        "website"
+                                    ],
+                   "metrics":  {
+                                   "contradictory":  0,
+                                   "blocking":  4,
+                                   "completeness":  14,
+                                   "scope_confidence":  80,
+                                   "project_readiness":  38,
+                                   "ready_for_development":  false
+                               }
+               },
+    "after":  {
+                  "source":  "I want online ordering but customers must not be able to order through the website.",
+                  "interpretation":  "Confirmed: website Contradictory: The instructions disagree about Online ordering: “I want online ordering” and “customers must not be able to order through the website”.",
+                  "ordering":  {
+                                   "status":  "Contradictory",
+                                   "classification":  "Contradictory",
+                                   "blocking":  true,
+                                   "evidence":  [
+                                                    {
+                                                        "start_offset":  0,
+                                                        "end_offset":  22,
+                                                        "quote":  "I want online ordering"
+                                                    },
+                                                    {
+                                                        "start_offset":  27,
+                                                        "end_offset":  82,
+                                                        "quote":  "customers must not be able to order through the website"
+                                                    }
+                                                ]
+                               },
+                  "questions":  [
+                                    {
+                                        "id":  "q_ordering",
+                                        "requirement":  "r_ordering",
+                                        "label":  "Should customers be able to place orders through the website?",
+                                        "type":  "text",
+                                        "options":  [
+
+                                                    ],
+                                        "required":  true,
+                                        "priority":  "High",
+                                        "tier":  "essential",
+                                        "category":  "Online ordering",
+                                        "group":  "Ordering \u0026 Payments",
+                                        "why_it_matters":  "Online ordering introduces cart, checkout, order management, and operational workflows.",
+                                        "allow_other":  true,
+                                        "allow_unsure":  true
+                                    }
+                                ],
+                  "deliverables":  [
+                                       "website"
+                                   ],
+                  "metrics":  {
+                                  "contradictory":  1,
+                                  "blocking":  4,
+                                  "completeness":  9,
+                                  "scope_confidence":  35,
+                                  "project_readiness":  20,
+                                  "ready_for_development":  false
+                              }
+              }
+}

@@ -82,11 +82,27 @@ Frontend dev server: `http://localhost:5173`
   npm run build
   ```
 
+## Production Deployment
+
+BriefReady is configured for a free-tier, HTTPS deployment using:
+- **Frontend:** Vercel (`frontend/vercel.json` SPA fallback; Vite build `npm run build` → `dist/`)
+- **Backend:** Render / Railway / Cloud Run (`backend/Dockerfile` + `render.yaml` blueprint, health check `/health`)
+- **Database / Auth:** Existing Supabase project (`supabase/migrations/` — 9 migrations deployed; do **not** replay)
+
+Required environment variables (set in hosting dashboard, never committed):
+- **Backend:** `APP_ENV=production`, `APP_ORIGIN`, `ALLOWED_ORIGINS`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `GUEST_TTL_HOURS=72`, `SMTP_HOST`, `SMTP_PORT=465`, `SMTP_SENDER`, `SMTP_USERNAME`, `SMTP_PASSWORD`
+- **Frontend:** `VITE_API_BASE_URL`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`
+
+See [docs/stage-8b-deployment-plan.md](docs/stage-8b-deployment-plan.md) for the full Git integration plan, cookie/CORS topology notes, Google OAuth production checklist, and public-URL verification matrix.
+
 ## Current Implementation Status
 
-- **Phase 1 Complete / In Progress**: Monorepo structure, documentation, frontend & backend skeletons, testing setup, CI workflow, and dual-developer workspaces (`BriefReady-Akshaya` on `backend`, `BriefReady-Vaishnavi` on `frontend`).
-- Application features (AI analysis, Supabase schema, auth, client portal, diagrams) are scheduled for Phase 2+ and are not yet implemented.
+- **Stage 8A Complete (Core Technical Verification Passed):** Full AI requirement intelligence, 9 Supabase migrations (29 RLS-enabled tables), authentication (email/password + Google OAuth + SMTP recovery), guest sessions, adaptive 5-language questionnaires, secure client sharing, Play My Project (`POST /api/v1/portal/play`), Design Alignment Studio, two-sided expectation alignment, and frozen frontend UI.
+- **Stage 8B In Progress (Integration & Deployment Prep):** Safe Git integration plan, `backend/Dockerfile`, `render.yaml`, and `frontend/vercel.json` prepared; awaiting user approval for Git pushes, hosting login, and Google OAuth audience promotion.
 
 ## Hackathon Disclosure
 
 Developed by **Team BELIEVERS** for hackathon evaluation. AI-assisted coding agents (Antigravity / Gemini and Codex) are used alongside human engineering oversight, with all architecture, contracts, and test validations documented in-repo.
+
+
+
