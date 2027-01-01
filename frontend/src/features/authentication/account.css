@@ -1,0 +1,93 @@
+dialog.br-account[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(430px, 94vw);
+  height: fit-content;
+  max-height: 92dvh;
+  border-radius: 24px;
+  overflow: auto;
+  padding: clamp(22px, 5vw, 38px);
+  gap: 8px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  font-size: 1rem;
+}
+.br-account > * {
+  flex-shrink: 0;
+}
+.br-account .br-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 44px;
+}
+.br-account h2 {
+  font: 600 2.25rem/1.1 var(--serif);
+  margin: 12px 0 14px;
+}
+.br-account p {
+  color: var(--rust);
+  margin-bottom: 10px;
+}
+.br-account form {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+  border: none;
+  gap: 10px;
+}
+.br-account form input {
+  margin: 0;
+  padding: 10px 14px;
+}
+.br-account label {
+  display: grid;
+  gap: 5px;
+  text-align: left;
+  font-weight: 600;
+}
+.br-account input,
+.br-account .br-google {
+  border: 1px solid var(--line);
+  padding: 11px 15px;
+  border-radius: 14px;
+  background: #fff;
+  font-size: 1rem;
+  width: 100%;
+  color: var(--ink);
+}
+.br-account .br-google {
+  border-radius: 99px;
+}
+.br-account .br-google:hover {
+  background: var(--peach);
+}
+.br-account .br-divider {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.82rem;
+  margin: 5px 0;
+}
+.br-divider:before,
+.br-divider:after {
+  content: "";
+  background: var(--line);
+  height: 1px;
+  flex: 1;
+}
+.br-account form button[type="button"] {
+  justify-self: end;
+  font-size: 0.85rem;
+  color: var(--rust);
+}
+.br-account .primary {
+  padding: 12px 20px;
+}
+.br-account button {
+  font-size: 0.94rem;
+}
+.br-account button:last-child:not(.primary) {
+  color: var(--rust);
+}

@@ -11,7 +11,7 @@
   --shadow: 0 12px 32px #361d1914;
   --serif: "Cormorant Garamond Variable", Georgia, serif;
   font:
-    16px/1.6 "DM Sans Variable",
+    106.25%/1.6 "DM Sans Variable",
     "Noto Sans Telugu",
     sans-serif;
   color: var(--ink);
@@ -103,7 +103,7 @@ h3 {
 small {
   display: block;
   text-transform: uppercase;
-  font-size: 12px;
+  font-size: 0.8125rem;
   letter-spacing: 0.17em;
   font-weight: 700;
   margin-bottom: 18px;
@@ -131,7 +131,7 @@ small {
   padding: 6px 12px;
   border-radius: 10px;
   margin-bottom: 16px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .top button[aria-label],
 .sheet button[aria-label] {
@@ -264,9 +264,11 @@ figure > svg {
   animation: spin 1s infinite linear;
 }
 #about,
-#how,
-#workspace {
+#how {
   padding: clamp(100px, 10vw, 180px) max(6%, (100% - 1040px)/2);
+}
+#workspace {
+  padding: clamp(88px, 7vw, 112px) max(4%, (100% - 1680px)/2) 84px;
 }
 #about {
   background: var(--ink);
@@ -330,7 +332,7 @@ select {
   width: 100%;
   min-width: 0;
   padding: 14px;
-  border: 1px solid var(--line);
+  border: 1px solid #9c8177;
   border-radius: 12px;
   display: block;
   margin: 8px 0;
@@ -342,18 +344,20 @@ textarea {
 .row {
   justify-content: space-between;
   gap: 10px;
-  font-size: 15px;
+  font-size: 0.94rem;
 }
 .row > span,
 footer span {
-  font-size: 14px;
-  color: #73544b;
+  font-size: 0.875rem;
+  color: #65453b;
 }
 .row label {
   font-weight: 700;
 }
 #workspace p {
-  margin: 18px 0;
+  margin: 16px 0;
+  font-size: 1.03125rem;
+  line-height: 1.68;
 }
 [role="alert"] {
   color: var(--rust);
@@ -375,27 +379,27 @@ input[type="radio"] {
   background: #efeceb;
   border-radius: 8px;
   padding: 4px 9px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 [data-status="Confirmed"] {
-  background: #d8efdf;
+  background: #dfede2;
   color: #125130;
 }
 [data-status="Ambiguous"] {
-  background: #ffedbb;
+  background: #faebcb;
   color: #754200;
 }
 [data-status="Contradictory"] {
-  background: #ffdbd8;
+  background: #f9ded8;
   color: #992424;
 }
 [data-status="Missing"] {
-  background: #ebdcff;
-  color: #632691;
+  background: #efe5f4;
+  color: #653c72;
 }
 [data-status="Client clarification"] {
-  background: #d9ecff;
-  color: #104c8d;
+  background: #e0edf2;
+  color: #235570;
 }
 [data-status][aria-pressed="true"] {
   box-shadow: inset 0 -3px currentColor;
@@ -479,7 +483,7 @@ fieldset label {
 @media (max-width: 760px) {
   header {
     padding: 16px 5%;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .logo {
     font-size: 23px;
@@ -521,7 +525,7 @@ fieldset label {
     grid-template-columns: 1fr;
   }
   .row {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   dialog {
     width: 100%;
@@ -549,4 +553,220 @@ fieldset label {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+nav,
+button,
+a,
+.row > *,
+dialog > * {
+  min-width: 0;
+  max-width: 100%;
+}
+nav,
+.primary {
+  font-size: 0.94rem;
+}
+button,
+dialog,
+#how {
+  overflow-wrap: anywhere;
+}
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  flex: none;
+  vertical-align: middle;
+}
+.results .columns button {
+  flex-wrap: wrap;
+}
+[data-status="Excluded"] {
+  color: #514842;
+  background: #eae5df;
+}
+[data-status="Optional"] {
+  color: #702d17;
+  background: #f8dfca;
+}
+button[data-status]:hover:not(:disabled) {
+  color: var(--ink);
+  text-decoration: underline;
+}
+:focus-visible {
+  box-shadow: 0 0 0 3px var(--paper);
+}
+#brief {
+  min-height: 12em;
+}
+@media (max-width: 480px) {
+  header,
+  nav {
+    gap: 8px;
+  }
+  nav {
+    font-size: 0.875rem;
+  }
+  .primary {
+    padding: 14px 22px;
+    gap: 10px;
+  }
+}
+
+.sky {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 65%;
+  opacity: 0.105;
+  pointer-events: none;
+  animation: skyline 1.7s 0.25s backwards;
+}
+.hero {
+  animation: appear 0.65s both;
+}
+.hero:not(.visited) .developer {
+  animation-delay: 0.9s;
+}
+.hero:not(.visited) .client {
+  animation-delay: 1.28s;
+}
+.intro {
+  animation: none;
+}
+.hero:not(.visited) .flight {
+  animation: journey 1.1s 2s backwards;
+}
+.hero:not(.visited) .intro > :not(svg) {
+  animation: rise 0.85s 3s backwards;
+}
+.hero:focus-within .intro > *,
+.returning .hero .intro > *,
+.returning .hero figure {
+  animation: none !important;
+}
+.purpose {
+  max-width: min(35vw, 430px);
+  margin: 0 auto 22px;
+  color: #613727;
+  text-wrap: balance;
+}
+.intro p {
+  margin-bottom: 10px;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes skyline {
+  from {
+    translate: 0 100%;
+    opacity: 0;
+  }
+}
+@keyframes journey {
+  from {
+    translate: -32vw 52px;
+    opacity: 0;
+  }
+  60% {
+    translate: 5vw -10px;
+  }
+}
+.story {
+  max-width: 1040px;
+  margin: auto;
+  padding: 24px 6%;
+}
+.story article {
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 28px 0;
+}
+.story article:nth-child(even) img {
+  order: 2;
+}
+.story img {
+  mix-blend-mode: multiply;
+  width: min(90%, 320px);
+  margin: auto;
+}
+.story svg {
+  width: 32px;
+  margin-bottom: 12px;
+  color: var(--rust);
+}
+.story summary {
+  cursor: pointer;
+  padding-block: 12px;
+  color: var(--rust);
+}
+.story details[open] {
+  animation: rise 0.3s;
+}
+@media (max-width: 760px) {
+  .purpose {
+    max-width: 83vw;
+    font-size: 0.9rem;
+  }
+  .story article:nth-child(even) img {
+    order: 0;
+  }
+  .story img {
+    width: 180px;
+  }
+  .hero {
+    padding-top: 144px;
+  }
+}
+@media (max-width: 510px) {
+  header {
+    justify-content: center;
+    gap: 0;
+  }
+  header nav {
+    justify-content: center;
+    width: 100%;
+  }
+  .hero {
+    padding-top: 158px;
+  }
+  #workspace {
+    padding-top: 144px;
+  }
+}
+
+.live {
+  padding-top: clamp(106px, 12vh, 168px);
+}
+[data-status="Requires client clarification"] {
+  background: #e0edf2;
+  color: #235570;
+}
+@media (max-width: 510px) {
+  .live {
+    padding-top: 140px;
+  }
+}
+
+.live dialog footer {
+  max-height: 35dvh;
+  overflow: auto;
+}
+.live .sheet {
+  min-width: 0;
+}
+.live dialog {
+  overflow-wrap: anywhere;
+}
+.live fieldset legend {
+  max-width: 100%;
+}
+.live .row input[type="checkbox"] {
+  flex-shrink: 0;
 }

@@ -1,0 +1,193 @@
+/* BriefReady — Client-Centric Freelancer Dashboard */
+
+.db-shell {
+  width: 100%;
+  max-width: min(92vw, 1680px);
+  margin: 0 auto;
+  padding: 96px clamp(16px, 3vw, 48px) 84px;
+  font-size: 16px;
+}
+
+.db-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.db-top h2 {
+  font: 600 clamp(30px, 3.4vw, 46px)/1.1 var(--serif);
+  margin: 4px 0 0;
+}
+
+.db-summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  padding: 14px 0 18px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+  color: #5b382f;
+}
+
+.db-summary-strip strong {
+  color: var(--ink);
+  font-size: 1.15rem;
+  margin-right: 4px;
+}
+
+.db-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 28px;
+  overflow-x: auto;
+}
+
+.db-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.db-client-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 22px;
+}
+
+.db-client-card {
+  background: #fff;
+  border: 1px solid #361d1924;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 26px #361d190c;
+}
+
+.db-client-cover {
+  height: 112px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  color: #fffaf4;
+}
+
+.db-client-initials {
+  font: 600 30px/1 var(--serif);
+  letter-spacing: -0.02em;
+}
+
+.db-client-count {
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: rgba(255, 250, 244, 0.22);
+  backdrop-filter: blur(4px);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.db-client-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.db-client-title {
+  font: 600 24px/1.18 var(--serif);
+  margin: 0;
+  color: var(--ink);
+}
+
+.db-client-sub {
+  font-size: 0.9rem;
+  color: #5b382f;
+  margin: 0;
+}
+
+.db-client-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+  border-top: 1px solid #361d191a;
+  padding-top: 10px;
+}
+
+.db-proj-pill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid #361d191a;
+  background: #fffaf5;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.db-proj-pill:hover {
+  background: #ffebd9;
+}
+
+.db-table-wrap {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.db-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.db-table th,
+.db-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #361d1918;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.db-table th {
+  background: #f9efe5;
+  font-weight: 700;
+  color: #4d2e26;
+}
+
+.db-notif-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #361d191a;
+  background: #fff;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+.db-notif-row[data-unread="true"] {
+  background: #fff6ed;
+  border-left: 3px solid var(--rust);
+}

@@ -19,6 +19,7 @@ for (const width of [1920, 1440, 1366, 1024, 768, 390, 360]) {
         ),
       ).toBe(true);
     await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator(".sky")).toHaveCSS("animation-name", "none");
     await fits();
     await expect(button("Get Started")).toBeInViewport();
     expect(
@@ -45,6 +46,11 @@ for (const width of [1920, 1440, 1366, 1024, 768, 390, 360]) {
     await expect(input).toHaveValue("");
     await button("Use sample request").click();
     await button("Analyse").click();
+    await expect(page.locator(".sections [aria-current]")).toHaveText(
+      "Overview",
+    );
+    await expect(page.locator("#detail")).toHaveCount(0);
+    await button("Requirements").click();
     await page
       .getByRole("button", { name: /Launch date Contradictory/ })
       .click();
@@ -53,6 +59,7 @@ for (const width of [1920, 1440, 1366, 1024, 768, 390, 360]) {
     await expect(page.locator("#detail")).toContainText("Require deposits?");
     await fits();
     const open = button("Generate Questionnaire for Client");
+    await button("Clarify").click();
     await open.click();
     const dialog = page.getByRole("dialog");
     await dialog.getByText("Yes", { exact: true }).click();
@@ -84,6 +91,7 @@ for (const width of [1920, 1440, 1366, 1024, 768, 390, 360]) {
     await page.keyboard.press("Escape");
     await expect(dialog).toHaveCount(0);
     await expect(open).toBeFocused();
+    await button("Brief").click();
     await button("Copy Brief").click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
       "Build a booking site",
@@ -94,7 +102,7 @@ for (const width of [1920, 1440, 1366, 1024, 768, 390, 360]) {
   });
 }
 test("offline retains text", async ({ page }) => {
-  await page.route("**/health", (r) => r.abort());
+  await page.route("**/api/v1/analysis*", (r) => r.abort());
   await page.goto("/");
   await page
     .getByRole("button", { name: "Get Started" })
@@ -104,4 +112,22 @@ test("offline retains text", async ({ page }) => {
   await page.getByText("Analyse", { exact: true }).click();
   await expect(page.getByRole("alert")).toContainText("Cannot reach");
   await expect(page.locator("#source")).toHaveValue("test");
+});
+
+test("brief and playback survive keyboard navigation", async ({ page }) => {
+  await page.goto("/preview");
+  const press = (name: string) =>
+    page.getByRole("button", { name, exact: true }).first().press("Enter");
+  await press("Get Started");
+  await page.getByLabel("Load scenario").selectOption({ index: 1 });
+  await press("Analyse");
+  await press("Brief");
+  await page.locator("#brief").fill("Edited scope");
+  await press("Play My Project");
+  await press("Next");
+  await press("Overview");
+  await press("Play My Project");
+  await expect(page.locator(".scene")).toContainText("2 of");
+  await press("Brief");
+  await expect(page.locator("#brief")).toHaveValue("Edited scope");
 });

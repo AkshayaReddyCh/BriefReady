@@ -31,17 +31,20 @@ it("discards missing and unverified evidence", () => {
     segments(f.evidence[0].quote, [{ ...f, status: "Missing" }])[0].matches,
   ).toHaveLength(0);
 });
-it("checks health without transmitting a draft", async () => {
-  const fetch = vi
+it("posts only the original source and rejects invalid analysis", async () => {
+  const mock = vi
     .spyOn(globalThis, "fetch")
-    .mockResolvedValue(
-      new Response('{"status":"healthy","application":"BriefReady"}'),
+    .mockResolvedValue(new Response('{"mode":"rules"}'));
+  try {
+    await expect(analyse("private")).rejects.toThrow("Invalid analysis");
+    expect(mock).toHaveBeenCalledWith(
+      expect.stringMatching(/analysis\?mode=gemini$/),
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({ source: "private" }),
+      }),
     );
-  await expect(analyse("private")).rejects.toThrow("online");
-  expect(fetch).toHaveBeenCalledWith(
-    expect.stringMatching(/\/health$/),
-    expect.objectContaining({ headers: expect.anything() }),
-  );
-  expect(JSON.stringify(fetch.mock.calls)).not.toContain("private");
-  fetch.mockRestore();
+  } finally {
+    mock.mockRestore();
+  }
 });

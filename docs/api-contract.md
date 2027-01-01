@@ -1,5 +1,7 @@
 # BriefReady — API Contract
 
+> Stage 3B frontend update. The older planned analysis routes below are superseded for guests. POST /api/v1/analysis?mode=gemini accepts a JSON object with a source string of 1–12,000 Unicode code points. The Stage 3A backend schema in BriefReady-Akshaya/backend/app/schemas/analysis.py defines the stateless response. See [verified examples](stage3b/README.md). Evidence ends are exclusive.
+
 > **Important**: Only `GET /health` is implemented in Phase 1. All `/api/v1/*` endpoints below are **PLANNED** and will be implemented in subsequent phases.
 
 ## Implemented Endpoints (Phase 1)
@@ -62,3 +64,11 @@
 
 ### Expectation Alignment (`/api/v1/projects/{project_id}/alignment`) — `PLANNED`
 - `GET /api/v1/projects/{project_id}/alignment` — Return two-sided agency vs. client alignment matrix and mismatch flags.
+
+## Stage 5A · 2027-01-01
+
+Guest initialization uses POST /api/v1/auth/guest when the CSRF cookie is absent. GET /api/v1/guest/project?optional=true returns JSON null for an active guest without a project. The original GET contract still returns 404 for a missing record.
+
+POST /api/v1/guest/questionnaires/translate?language=te accepts the canonical English draft with a guest cookie and CSRF header. The response uses the same display structure as the saved draft translation route. Option objects carry separate value and label fields. Only values participate in branching or submission.
+
+Questionnaire publish accepts an optional language (en, te, hi, mr, kn). A non-English default travels as &lang=te in the token fragment. The client scrubs the fragment and POSTs the token and display language to /api/v1/portal/open. The server still validates the revision and answers on submission. No SQL change is required for this preference.

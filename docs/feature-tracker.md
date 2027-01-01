@@ -8,8 +8,8 @@ Status values: `NOT_STARTED` | `IN_PROGRESS` | `IMPLEMENTED` | `TESTED` | `BLOCK
 |---|---|---|---|---|---|---|---|---|---|
 | FR-001 | Monorepo & Dev Environment | Dual-clone Git setup, frontend/backend skeletons, `/health`, CI, docs | `root`, `frontend`, `backend` | P0 | None | Shared | IMPLEMENTED | TESTED | `/health` returns 200, frontend connects without CORS errors, tests & build pass |
 | FR-002 | Landing Page & Same-Page Entry | Chocolate/peach/ivory landing page, animated BriefReady branding, freelancer workstation (left), client thought illustrations (right), Get Started + About scroll, reveal Sign In & request editor on same page | `frontend/features/landing` | P0 | FR-001 | Frontend | NOT_STARTED | NOT_STARTED | Responsive landing page with Get Started revealing Sign In and same-page request editor; no permanent left sidebar |
-| FR-003 | Guest Mode & 72h Recovery Link | Guest analysis, questionnaire generation/sharing, temporary response retrieval, no permanent history, secure separate guest recovery link, 72-hour expiry | `frontend/features/authentication`, `backend/app/core` | P0 | FR-001 | Shared | NOT_STARTED | NOT_STARTED | Guest can analyse, share, and retrieve responses via recovery link within 72h without registration |
-| FR-004 | Freelancer Auth & Persistent History | Freelancer sign-in, persistent project history, multiple clients per freelancer, multiple projects per client, saved messages/analyses/questionnaires, completion tracking | `frontend/features/authentication`, `backend/app/api` | P0 | FR-001 | Shared | NOT_STARTED | NOT_STARTED | Authenticated freelancer manages multiple clients and projects with persisted history |
+| FR-003 | Guest Mode & 72h Recovery Link | Guest analysis, questionnaire generation/sharing, temporary response retrieval, no permanent history, secure separate guest recovery link, 72-hour expiry | `frontend/features/authentication`, `backend/app/core` | P0 | FR-001 | Shared | IN_PROGRESS | IN_PROGRESS | Guest can analyse, share, and retrieve responses via recovery link within 72h without registration |
+| FR-004 | Freelancer Auth & Persistent History | Freelancer sign-in, persistent project history, multiple clients per freelancer, multiple projects per client, saved messages/analyses/questionnaires, completion tracking | `frontend/features/authentication`, `backend/app/api` | P0 | FR-001 | Shared | IN_PROGRESS | IN_PROGRESS | Authenticated freelancer manages multiple clients and projects with persisted history |
 | FR-005 | Multilingual Brief Interpretation | Multilingual & mixed-language interpretation (Telugu, English, Hinglish), original language preservation, translated interpretation | `backend/app/intelligence/extraction` | P0 | FR-001 | Backend | NOT_STARTED | NOT_STARTED | Telugu, English, and Hinglish briefs preserve original text and produce accurate translated specs |
 | FR-006 | Structured Requirement Extraction | Extract deliverables, constraints, responsibilities, deadlines, and budgets with stable requirement IDs | `backend/app/intelligence/extraction` | P0 | FR-005 | Backend | NOT_STARTED | NOT_STARTED | Extracted items include deliverables, constraints, owners, deadlines, budget, and stable IDs |
 | FR-007 | Requirement Normalisation & Categories | Normalise into confirmed, missing, ambiguous, contradictions, explicit exclusions, and optional/proposed requirements; context-aware interpretation & semantic assumption prevention | `backend/app/intelligence/classification`, `normalisation` | P0 | FR-006 | Backend | NOT_STARTED | NOT_STARTED | Requirements categorized accurately; implicit guesses quarantined from confirmed specs |
@@ -43,3 +43,21 @@ Status values: `NOT_STARTED` | `IN_PROGRESS` | `IMPLEMENTED` | `TESTED` | `BLOCK
 | FR-035 | Team Collaboration | Multi-freelancer shared workspaces and comments | `backend/app/api`, `frontend` | P3 | FR-004 | Shared | FUTURE_SCOPE | NOT_STARTED | Deferred beyond Round 2 |
 | FR-036 | Optional RAG | Retrieval-augmented knowledge across past briefs | `backend/app/intelligence` | P3 | FR-008 | Backend | FUTURE_SCOPE | NOT_STARTED | Deferred beyond Round 2 |
 | FR-037 | Offline Support | Offline-capable local draft editing and sync | `frontend` | P3 | FR-002 | Frontend | FUTURE_SCOPE | NOT_STARTED | Deferred beyond Round 2 |
+
+
+## Frontend preview verification · 2026-12-31
+
+TESTED locally for six-section navigation, evidence, question editing and response review, keyboard draft persistence, resource scoring and export. FR-022 remains IN_PROGRESS for semantic playback. Live backend integration statuses are unchanged. See frontend-feature-audit.md.
+
+## Stage 3B · frontend integration only
+
+TESTED for stateless Gemini requests, Unicode evidence (FR-009), questionnaire rendering (FR-011), backend metrics (FR-020) and editable output. Classification quality (FR-007) remains IN_PROGRESS due to the missed ordering conflict. See [recorded results](stage3b/README.md).
+
+## Stage 5A · 2027-01-01
+
+| Scope | Stage 5A status |
+| --- | --- |
+| Guest and account sharing, five rendered languages, validation, transfer | TESTED |
+| Dashboard, client response review, AI reanalysis, V1–V2 comparison, playback | TESTED |
+| Translation quality across arbitrary generated content | IN_PROGRESS |
+| Google OAuth and email confirmation | BLOCKED |
